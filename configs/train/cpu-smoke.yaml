@@ -1,0 +1,28 @@
+# Tiny CPU config: checks the pipeline end to end on a laptop or in CI (gloo backend,
+# synthetic tokens). Its timings say nothing about GPU performance.
+#   torchrun --standalone --nproc_per_node=2 -m perflens.train.run --config configs/train/cpu-smoke.yaml
+
+group: smoke
+variant: baseline
+out_dir: results/train-smoke
+
+model:
+  n_layer: 2
+  n_head: 2
+  d_model: 64
+  block_size: 32
+  vocab_size: 128
+
+strategy: ddp
+precision: fp32
+micro_batch: 8
+max_steps: 40
+lr: 3.0e-3
+warmup_steps: 5
+num_workers: 0
+log_every: 5
+skip_steps: 5
+eval_every: 20
+eval_sequences: 32
+profile_start: 10
+profile_steps: 3

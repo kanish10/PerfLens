@@ -187,3 +187,36 @@ For each (entry, kernel):
 ## Timebox
 Week 1 evenings: M1–M3. Weekend: M4–M5. Following evenings: M6.
 Total ~1–2 weeks part-time after P1.
+---
+
+# P2b: PerfLens Train -- distributed-training performance vs. model quality
+
+Extends PerfLens from kernels to multi-GPU training runs (`perflens/train/`).
+Target audience: ML infrastructure teams that scale training across many GPUs.
+
+## Hard constraints
+1. HONESTY: no number reaches the README, a report or a resume unless it comes
+   from a run's `summary.json` on real hardware, labeled with GPU model, count
+   and interconnect. CPU runs (tests, cpu-smoke) prove mechanisms only and are
+   never reported as performance.
+2. Judge every infrastructure change on throughput AND validation loss, with
+   the detector's rule (relative threshold AND 3x MAD of baseline seeds).
+   Quality comparisons require the same hardware, global batch and step count.
+3. Faults are injected deliberately (straggler rank, slow loader) and the
+   report must show whether the diagnosis named the right cause.
+
+## Layout
+- `train/run.py`         torchrun entry: GPT + DDP/FSDP2, phase timing, profiler window, evals, summary.json
+- `train/attribution.py` interval unions, exposed communication, `diagnose()`
+- `train/report.py`      REPORT.md: runs table, scaling efficiency, variants vs. baseline, faults, sources
+- `configs/train/`       base.yaml (GPU experiment), cpu-smoke.yaml (tests)
+- `scripts/run_train_matrix.sh` the full experiment on one multi-GPU box
+
+## Claims ledger (resume bullet <- measurement)
+| Claim | Source |
+|---|---|
+| tokens/s, scaling efficiency at N GPUs | results/train/REPORT.md "Scaling" + each run's summary.json |
+| change X moved throughput by Y% with val loss within noise | REPORT.md "Infrastructure changes vs. baseline" |
+| exposed communication = Z% of step | summary.json ranks[].window |
+| injected straggler / slow loader caught | REPORT.md "Diagnosis" |
+| no_sync halves all-reduces with identical weights (mechanism) | tests/test_train_dist.py |

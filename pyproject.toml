@@ -25,6 +25,18 @@ dashboard = [
 groq = [
     "groq>=0.11",
 ]
+# PerfLens Train. On CPU-only machines install torch first from
+# https://download.pytorch.org/whl/cpu to avoid the CUDA wheels.
+train = [
+    "torch>=2.6",
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "nvidia-ml-py>=12.535",
+]
+train-data = [
+    "tiktoken>=0.7",
+    "datasets>=2.19",
+]
 dev = [
     "pytest>=8.0",
     "pytest-cov>=5.0",
@@ -42,6 +54,7 @@ packages = ["perflens"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["slow: multi-process training runs (PerfLens Train)"]
 
 [tool.ruff]
 line-length = 110
