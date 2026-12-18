@@ -877,3 +877,70 @@ step 1000/1000  loss 2.3370  108,395 tok/s  151.2 ms/step
 eval @ step 1000: val loss 2.3348
 wrote results/train/fault-slow-loader/summary.json
 wrote results/train/REPORT.md
+W1218 02:21:23.340000 5764 torch/distributed/run.py:982] 
+W1218 02:21:23.340000 5764 torch/distributed/run.py:982] *****************************************
+W1218 02:21:23.340000 5764 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1218 02:21:23.340000 5764 torch/distributed/run.py:982] *****************************************
+step 60/1000  loss 4.7602  47,437 tok/s  345.4 ms/step
+USDT:2026-12-18 02:21:50 5835:5835 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 02:21:50 5834:5834 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 02:21:52 5834:5834 SyncActivityProfilerHandler.cpp:48] profiler_stop
+USDT:2026-12-18 02:21:52 5835:5835 SyncActivityProfilerHandler.cpp:48] profiler_stop
+step 80/1000  loss 4.3461  36,440 tok/s  449.6 ms/step
+step 100/1000  loss 4.0339  47,441 tok/s  345.4 ms/step
+eval @ step 100: val loss 4.1073
+step 120/1000  loss 3.9665  47,411 tok/s  345.6 ms/step
+step 140/1000  loss 3.8722  47,352 tok/s  346.0 ms/step
+step 160/1000  loss 3.6352  47,384 tok/s  345.8 ms/step
+step 180/1000  loss 3.6975  47,311 tok/s  346.3 ms/step
+step 200/1000  loss 3.4855  47,331 tok/s  346.2 ms/step
+eval @ step 200: val loss 3.5384
+step 220/1000  loss 3.4579  47,319 tok/s  346.2 ms/step
+step 240/1000  loss 3.1888  47,339 tok/s  346.1 ms/step
+step 260/1000  loss 3.2777  47,340 tok/s  346.1 ms/step
+step 280/1000  loss 3.2560  47,311 tok/s  346.3 ms/step
+step 300/1000  loss 3.1243  47,322 tok/s  346.2 ms/step
+eval @ step 300: val loss 3.1574
+step 320/1000  loss 3.0014  47,362 tok/s  345.9 ms/step
+step 340/1000  loss 2.9578  47,302 tok/s  346.4 ms/step
+step 360/1000  loss 2.7721  47,336 tok/s  346.1 ms/step
+step 380/1000  loss 2.8951  47,312 tok/s  346.3 ms/step
+step 400/1000  loss 2.8486  47,349 tok/s  346.0 ms/step
+eval @ step 400: val loss 2.9058
+step 420/1000  loss 2.7883  47,303 tok/s  346.4 ms/step
+step 440/1000  loss 2.9099  47,295 tok/s  346.4 ms/step
+step 460/1000  loss 2.8049  47,317 tok/s  346.3 ms/step
+step 480/1000  loss 2.6646  47,410 tok/s  345.6 ms/step
+step 500/1000  loss 2.7015  47,305 tok/s  346.4 ms/step
+eval @ step 500: val loss 2.7255
+step 520/1000  loss 2.6545  47,346 tok/s  346.0 ms/step
+step 540/1000  loss 2.5951  47,331 tok/s  346.2 ms/step
+step 560/1000  loss 2.6309  47,324 tok/s  346.2 ms/step
+step 580/1000  loss 2.5178  47,454 tok/s  345.3 ms/step
+step 600/1000  loss 2.5656  47,235 tok/s  346.9 ms/step
+eval @ step 600: val loss 2.5921
+step 620/1000  loss 2.4460  47,284 tok/s  346.5 ms/step
+step 640/1000  loss 2.4928  47,289 tok/s  346.5 ms/step
+step 660/1000  loss 2.5428  47,281 tok/s  346.5 ms/step
+step 680/1000  loss 2.4993  47,277 tok/s  346.6 ms/step
+step 700/1000  loss 2.4654  47,287 tok/s  346.5 ms/step
+eval @ step 700: val loss 2.4896
+step 720/1000  loss 2.4587  47,260 tok/s  346.7 ms/step
+step 740/1000  loss 2.4659  47,315 tok/s  346.3 ms/step
+step 760/1000  loss 2.3208  47,271 tok/s  346.6 ms/step
+step 780/1000  loss 2.3791  47,278 tok/s  346.5 ms/step
+step 800/1000  loss 2.3278  47,292 tok/s  346.4 ms/step
+eval @ step 800: val loss 2.4141
+step 820/1000  loss 2.2534  47,252 tok/s  346.7 ms/step
+step 840/1000  loss 2.3112  47,287 tok/s  346.5 ms/step
+step 860/1000  loss 2.4092  47,325 tok/s  346.2 ms/step
+step 880/1000  loss 2.3086  47,248 tok/s  346.8 ms/step
+step 900/1000  loss 2.3309  47,276 tok/s  346.6 ms/step
+eval @ step 900: val loss 2.3638
+step 920/1000  loss 2.2339  47,310 tok/s  346.3 ms/step
+step 940/1000  loss 2.2187  47,295 tok/s  346.4 ms/step
+step 960/1000  loss 2.3394  47,340 tok/s  346.1 ms/step
+step 980/1000  loss 2.2489  47,298 tok/s  346.4 ms/step
+step 1000/1000  loss 2.3391  47,299 tok/s  346.4 ms/step
+eval @ step 1000: val loss 2.3334
+wrote results/train/fault-straggler/summary.json

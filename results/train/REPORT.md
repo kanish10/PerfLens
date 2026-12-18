@@ -1,6 +1,6 @@
 # PerfLens Train report
 
-Generated 2026-12-18T01:56:33+00:00 from `results/train` (13 runs). Every number below is read from that run's `summary.json`; nothing is estimated.
+Generated 2026-12-18T02:27:31+00:00 from `results/train` (13 runs). Every number below is read from that run's `summary.json`; nothing is estimated.
 
 ## Hardware and software
 
@@ -48,7 +48,7 @@ Per-step times are medians over measured intervals (warmup, profiled and eval st
 | run | group/variant | GPUs | strategy | precision | accum | tok/s | tok/s/GPU | MFU | step ms | data | fwd | bwd | opt | comm | exposed | peak MiB | val loss |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | fault-slow-loader | faults/slow-loader | 2 | ddp | bf16 | 1 | 107,111 | 53,555 | – | 153.0 | 30.8 | 27.2 | 118.5 | 5.7 | 83.1 | 52.9 | 7,572 | 2.3348 |
-| fault-straggler | faults/straggler | 2 | ddp | bf16 | 1 | 106,654 | 53,327 | – | 153.6 | 0.3 | 27.2 | 120.7 | 5.7 | 88.6 | 59.6 | 7,572 | 2.3369 |
+| fault-straggler | faults/straggler | 2 | ddp | bf16 | 1 | 47,311 | 23,656 | – | 346.3 | 0.3 | 27.0 | 313.5 | 5.7 | 177.2 | 153.3 | 7,572 | 2.3334 |
 | scale-1gpu | scaling/1gpu | 1 | ddp | bf16 | 1 | 96,128 | 96,128 | – | 85.2 | 0.3 | 29.0 | 50.5 | 5.7 | 0.0 | 0.0 | 7,572 | 2.6232 |
 | w2-accum4-nosync | w2/accum4-nosync | 2 | ddp | bf16 | 4 | 96,586 | 48,293 | – | 169.6 | 1.3 | 32.7 | 131.2 | 5.7 | 90.6 | 72.3 | 2,758 | 2.3330 |
 | w2-accum4-sync | w2/accum4-sync-every-micro | 2 | ddp | bf16 | 4 | 42,759 | 21,379 | – | 383.2 | 1.2 | 31.3 | 346.1 | 5.7 | 315.1 | 224.3 | 2,561 | 2.3337 |
@@ -93,7 +93,7 @@ Injected faults, and whether the attribution named the right cause:
 | run | injected fault | caught | diagnosis |
 |---|---|---|---|
 | fault-slow-loader | loader +30 ms/batch, 0 workers | data stall: yes | input pipeline: ranks wait 20% of each step for batches (more loader workers, pinned memory or faster storage would help); communication: 52.9 ms/step (35%) of collective time is not overlapped with compute (overlap more, sync less often, or use a faster interconnect) |
-| fault-straggler | rank 1 sleeps 50 ms/step | straggler: NO | communication: 59.6 ms/step (39%) of collective time is not overlapped with compute (overlap more, sync less often, or use a faster interconnect) |
+| fault-straggler | rank 1 sleeps 200 ms/step | straggler: yes | rank 1 is the straggler: it spends 75.4 ms/step in collectives while the other ranks spend 279.1 ms waiting for it |
 
 Bottlenecks flagged in runs without injected faults:
 
