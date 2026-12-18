@@ -30,3 +30,7 @@ dashboard-ui/dist/
 .DS_Store
 
 .claude/
+
+# PerfLens Train: tokenized datasets and local smoke runs
+data/
+results/train-smoke/

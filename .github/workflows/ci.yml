@@ -37,3 +37,26 @@ jobs:
 
       - name: perflens --help smoke test
         run: perflens --help
+
+  train-cpu:
+    # PerfLens Train on CPU: two-process gloo runs through torchrun. These check
+    # mechanisms (DDP sync, no_sync, FSDP, fault diagnosis), not GPU speed.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install CPU PyTorch, then PerfLens (dev + train extras)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev,train]"
+
+      - name: Training tests
+        env:
+          OMP_NUM_THREADS: "1"
+        run: pytest -q tests/test_train_*.py

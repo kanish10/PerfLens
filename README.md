@@ -26,6 +26,11 @@ report and decides.
 - `perflens tune`: compiler-in-the-loop search over a kernel's compile flags
   and launch parameters, comparing random, evolutionary, and agent-guided
   search against exhaustive ground truth (see below)
+- `perflens train`: the same discipline applied to multi-GPU training. A
+  small GPT trains under DDP or FSDP; every step is split into data,
+  forward, backward, optimizer and (exposed) communication time; and each
+  infrastructure change is judged on throughput *and* validation loss
+  against run-to-run noise (see below)
 
 ## Case study: a caught regression
 
@@ -131,15 +136,22 @@ perflens/
   tune/        compiler-in-the-loop tuning: search spaces, ptxas parsing,
                GPU runner, random/evo/exhaustive search, the tuning agent,
                SQLite tables, and the results report
-tests/         137 tests: synthetic detector cases, fixture CSV parsing,
+  train/       distributed training: the GPT, the torchrun entry point,
+               data loading, phase timing, profiler attribution and
+               diagnosis, and the throughput-vs-quality report
+tests/         179 tests: synthetic detector cases, fixture CSV parsing,
                 a stubbed-client triage run, a real temp git repo for
-                gitctx, full CLI wiring, and the tuner (real nvcc 12.8
-                ptxas logs, a scripted agent client, a synthetic landscape)
+                gitctx, full CLI wiring, the tuner (real nvcc 12.8
+                ptxas logs, a scripted agent client, a synthetic landscape),
+                and training (interval math, report rules, and two-process
+                gloo runs through torchrun)
+configs/train/ base.yaml (the GPU experiment) and cpu-smoke.yaml
 dashboard-ui/  React + TypeScript dashboard
 scripts/       demo_fixture_triage.py -- run the real agent on fixture data
                run_tune_experiment.sh -- the full tuning experiment on the GPU box
+               run_train_matrix.sh -- the distributed-training experiment
 .github/workflows/
-  ci.yml        lint + type-check + test, every push/PR (GitHub-hosted)
+  ci.yml        lint + type-check + test, plus CPU training tests (GitHub-hosted)
   nightly.yml   the nightly collection + triage pipeline (self-hosted GPU runner)
   pr-gate.yml   the PR gate (self-hosted GPU runner, same-repo + label only)
 reports/        generated Markdown lands here (nightly + PR runs)
@@ -323,6 +335,107 @@ the `summary.csv` row it comes from.
 **Results:** pending the first run on GPU hardware. `results/tune/` is
 committed once that run is done.
 
+## Distributed training (`perflens train`)
+
+Kernel speed is only part of the story at training scale: a run can be
+starved by its input pipeline, held back by one slow rank, or spend its time
+in all-reduce instead of compute. And a change that makes training faster is
+only a win if model quality holds. `perflens train` measures both sides on
+the same runs.
+
+`perflens/train/run.py` is a torchrun entry point that trains a small GPT
+(written from scratch, ~51M parameters in `configs/train/base.yaml`) on
+GPT-2-tokenized TinyStories. Knobs: DDP or FSDP2, bf16 or fp32, DDP bucket
+size, gradient accumulation with or without `no_sync`, activation
+checkpointing, loader workers and pinned memory. Each run records:
+
+- **throughput** from synchronized wall time over whole log intervals
+  (warmup, profiled and eval steps excluded): tokens/s, tokens/s per GPU,
+  and MFU when you pass your GPU's peak TFLOPS;
+- **a per-step breakdown**: forward, backward and optimizer on the GPU
+  timeline (CUDA events), and host time blocked on the data loader;
+- **communication** from a short torch.profiler window: total collective
+  time per step, and *exposed* communication, the part not overlapped with
+  any compute kernel. Overlapping collectives are unioned, not summed;
+- **quality**: validation loss at fixed steps, with tokens seen and training
+  wall time, on a fixed validation set shared by every run;
+- **environment**: GPUs, driver, CUDA, NCCL and `nvidia-smi topo -m`.
+
+**Diagnosis.** Every rank waits inside a collective until the slowest rank
+arrives, so a straggler is the rank that spends the *least* time in
+communication while the others spend the most. `attribution.diagnose` flags
+a straggler only when that gap is at least 20% of a step and the slow rank
+waits at most 35% as long as the others, so normal jitter isn't reported.
+It also flags data stalls (at least 15% of a step waiting on the loader) and
+exposed communication (at least 25% of a step). The experiment injects both
+faults on purpose (a rank that sleeps every step, a slow loader) and the
+report records whether the diagnosis named the right cause.
+
+**Judging a change.** The report compares every variant in a group with
+that group's `baseline` runs, using the kernel detector's rule: a change
+counts only if it clears a relative threshold (5% for throughput, 1% for
+validation loss) **and** 3x the MAD of the baseline seeds. Quality is only
+compared at the same hardware, global batch and step count, and a verdict
+from a single baseline run says it has no noise estimate.
+
+```bash
+pip install -e '.[train,train-data]'
+perflens train prepare-data --out data/tinystories      # GPT-2 BPE, uint16 bins
+NGPU=4 PEAK_TFLOPS=<your GPU's dense bf16 TFLOPS> scripts/run_train_matrix.sh
+perflens train report --runs results/train             # results/train/REPORT.md + loss plots
+perflens train diagnose results/train/fault-straggler  # one run's breakdown
+```
+
+One experiment: three baseline seeds at N GPUs, the same config on 1 (and
+2) GPUs for scaling efficiency, then one change at a time (fp32, 5 MB and
+100 MB buckets, 4-step accumulation with and without `no_sync` at the same
+global batch, FSDP, activation checkpointing), then the two injected faults.
+
+**What the CPU tests verify** (gloo, two processes, run in CI): DDP replicas
+stay bit-identical; with 2-step accumulation, `no_sync` halves the number of
+gradient all-reduces per step and still produces the same weights as
+syncing every micro-step; FSDP trains; an injected straggler is named by
+rank; and a slow loader is flagged as a data stall. CPU timings say nothing
+about GPU performance and are never reported as results.
+
+### Results: 2x RTX 3090 (PCIe, no NVLink)
+
+Full report: [`results/train/REPORT.md`](results/train/REPORT.md), with the
+`summary.json` behind every number. Setup: a 51.0M-parameter GPT,
+GPT-2-tokenized TinyStories, 1,000 steps of 16,384 tokens, DDP unless noted,
+three baseline seeds (val loss 2.3282–2.3346).
+
+| change (vs. bf16 DDP baseline, 108,420 tok/s) | throughput | val loss |
+|---|---|---|
+| fp32 instead of bf16 | -40.0% (bf16 is 1.67x faster) | within noise |
+| 4-step accumulation, `no_sync` | -10.9% (smaller micro-batches) | within noise |
+| 4-step accumulation, sync every micro-step | -60.6% (`no_sync` is 2.26x faster) | within noise |
+| 100 MB DDP buckets | -5.6% | within noise |
+| 5 MB DDP buckets | within noise | within noise |
+| FSDP2 | within noise (-4.9%) | within noise |
+| activation checkpointing | -5.2% (peak memory 7,572 -> 6,487 MiB) | within noise |
+
+What the attribution found:
+
+- **The interconnect is the bottleneck.** About 35% of every baseline step
+  (52 of 150 ms) is all-reduce time not overlapped with compute, so two GPUs
+  reach 56% scaling efficiency over one. 100 MB buckets make it worse
+  (78 ms exposed): fewer, later buckets leave less backward pass to hide
+  behind.
+- **Injected straggler, caught.** With rank 1 pausing 200 ms per step, rank
+  0 spent 279 ms/step waiting inside the all-reduce against rank 1's 75 ms;
+  the diagnosis named rank 1.
+- **Injected slow loader, caught.** 30 ms per batch with no workers: ranks
+  waited 20% of each step for data, flagged as an input stall.
+- **A pause the GPU absorbs is not a straggler.** The first attempt paused
+  rank 1 for 50 ms on the host without draining its GPU queue. Step time
+  moved only 150 -> 154 ms because queued GPU work covered the pause, and
+  the diagnosis correctly found no straggler. The fault now drains the queue
+  first, and the rerun above uses 200 ms.
+
+Not measured: MFU (no peak TFLOPS was passed), more than two GPUs, NVLink,
+or models larger than 51M parameters.
+
 ## Self-hosted runner setup
 
 `nightly.yml` and `pr-gate.yml` both require `runs-on: [self-hosted, gpu]`.
@@ -385,6 +498,12 @@ committed once that run is done.
 - **The agent only picks configurations.** It can't edit kernel source;
   source-level variants (like the half2 path) have to exist as macros
   first.
+- **PerfLens Train has run on one 2-GPU PCIe box.** Scaling beyond two
+  GPUs, NVLink, multi-node and larger models are untested, and MFU wasn't
+  measured. The diagnosis thresholds (15%, 20%/35%, 25%) are starting
+  points; on that box every run without faults was flagged for exposed
+  communication, which is accurate there but would need checking on faster
+  interconnects.
 - **Wall-clock ingestion isn't built.** `bench_decode`'s own CSV output
   (app-level throughput, distinct from `ncu`'s kernel-level durations) isn't
   ingested as a second PerfLens channel yet.

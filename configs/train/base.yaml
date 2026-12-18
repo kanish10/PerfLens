@@ -1,0 +1,47 @@
+# PerfLens Train: GPU experiment base config (used by scripts/run_train_matrix.sh).
+# ~51M-parameter GPT on GPT-2-tokenized TinyStories (`perflens train prepare-data`).
+# Every value can be overridden on the command line: --set key=value.
+
+group: default
+variant: baseline
+out_dir: results/train
+data_dir: data/tinystories
+
+model:
+  n_layer: 8
+  n_head: 8
+  d_model: 512
+  block_size: 512
+  vocab_size: 50304 # GPT-2's 50257, padded to a multiple of 64
+
+strategy: ddp
+precision: bf16
+bucket_cap_mb: 25
+grad_accum: 1
+no_sync: true
+act_ckpt: false
+compile: false
+
+micro_batch: 16 # sequences per GPU per micro-step
+max_steps: 1000
+lr: 6.0e-4
+min_lr_frac: 0.1
+warmup_steps: 100
+weight_decay: 0.1
+grad_clip: 1.0
+seed: 1
+
+num_workers: 4
+pin_memory: true
+prefetch_factor: 2
+
+log_every: 20
+skip_steps: 40
+eval_every: 100
+eval_sequences: 512 # same validation windows in every run
+profile_start: 60
+profile_steps: 5
+# Set to your GPU's dense TFLOPS for `precision` (from its datasheet) to get MFU:
+#   --set peak_tflops=<number>. Left empty, MFU is reported as "–".
+peak_tflops: null
+backend: auto

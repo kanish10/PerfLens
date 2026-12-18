@@ -1,4 +1,4 @@
-"""perflens CLI: run | baseline set | detect | triage | report | gate | dashboard | tune."""
+"""perflens CLI: run | baseline set | detect | triage | report | gate | dashboard | tune | train."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ import yaml
 
 from perflens import collect, detect, report, store, triage
 from perflens.models import Finding, RunInfo, Suite, SuiteEntry, TriageReport
+from perflens.train import report as train_report
 from perflens.tune import agent as tune_agent
 from perflens.tune import db as tune_db
 from perflens.tune import report as tune_report
@@ -630,6 +631,93 @@ def tune_verify_cmd(
             writer.writeheader()
         writer.writerows(rows)
     click.echo(f"perflens run {run_id} stored; appended {out_path}")
+
+
+# ---------------------------------------------------------------------------
+# perflens train: distributed-training performance vs. model quality
+# (the runs themselves launch with torchrun -m perflens.train.run)
+# ---------------------------------------------------------------------------
+
+DEFAULT_TRAIN_RUNS = "results/train"
+
+
+@main.group("train")
+def train_group() -> None:
+    """Report on multi-GPU training runs: throughput, attribution, and quality vs. noise."""
+
+
+@train_group.command("report")
+@click.option("--runs", "runs_dir", default=DEFAULT_TRAIN_RUNS, show_default=True,
+              help="Directory holding one sub-directory per run (each with summary.json)")
+@click.option("--out", default=None, help="Output path (default: <runs>/REPORT.md)")
+@click.option("--tps-threshold", default=train_report.TPS_THRESHOLD, show_default=True, type=float)
+@click.option("--loss-threshold", default=train_report.LOSS_THRESHOLD, show_default=True, type=float)
+@click.option(
+    "--plots/--no-plots", default=True, show_default=True, help="Write PNG loss curves (matplotlib)"
+)
+def train_report_cmd(runs_dir: str, out: str | None, tps_threshold: float, loss_threshold: float,
+                     plots: bool) -> None:
+    """Write REPORT.md from every run's summary.json."""
+    path = train_report.write_report(
+        runs_dir, out or str(Path(runs_dir) / "REPORT.md"), tps_threshold, loss_threshold, plots
+    )
+    click.echo(f"wrote {path}")
+
+
+@train_group.command("diagnose")
+@click.argument("run_dir", type=click.Path(exists=True, file_okay=False))
+def train_diagnose_cmd(run_dir: str) -> None:
+    """Print one run's step-time breakdown and diagnosis."""
+    s = json.loads((Path(run_dir) / "summary.json").read_text())
+    t = s["throughput"]
+    click.echo(f"{s['run_name']}: {s['env']['world_size']} rank(s), {t['tokens_per_s']:,.0f} tok/s, "
+               f"{t['step_ms']:.1f} ms/step")
+    for r in s["ranks"]:
+        win = r.get("window") or {}
+        click.echo(
+            f"  rank {r['rank']}: step {r['step_ms']:.1f} ms | data {r['data_wait_ms']:.1f} | "
+            f"fwd {r['forward_ms']:.1f} | bwd {r['backward_ms']:.1f} | opt {r['optimizer_ms']:.1f} | "
+            f"comm {win.get('comm_ms', float('nan')):.1f} | "
+            f"exposed {win.get('exposed_comm_ms', float('nan')):.1f}"
+        )
+    for d in s["diagnosis"]:
+        click.echo(f"  -> {d['summary']}")
+
+
+@train_group.command("prepare-data")
+@click.option(
+    "--source", type=click.Choice(["tinystories", "text"]), default="tinystories", show_default=True
+)
+@click.option("--text-file", default=None, type=click.Path(exists=True, dir_okay=False),
+              help="With --source text: one document per blank-line-separated block")
+@click.option("--tokenizer", type=click.Choice(["gpt2", "bytes"]), default="gpt2", show_default=True)
+@click.option("--out", "out_dir", default="data/tinystories", show_default=True)
+@click.option("--max-docs", default=None, type=int, help="Cap on training documents")
+@click.option("--val-docs", default=5000, show_default=True, type=int)
+def train_prepare_data_cmd(source: str, text_file: str | None, tokenizer: str, out_dir: str,
+                           max_docs: int | None, val_docs: int) -> None:
+    """Tokenize a corpus into train.bin / val.bin (uint16) for the training runs."""
+    from perflens.train import data as train_data  # imports numpy/torch only when used
+
+    if source == "text":
+        if text_file is None:
+            raise click.ClickException("--source text needs --text-file")
+        docs = [d.strip() for d in Path(text_file).read_text().split("\n\n") if d.strip()]
+        if len(docs) <= val_docs:
+            raise click.ClickException(f"need more than --val-docs={val_docs} documents, got {len(docs)}")
+        train_docs, val_texts = docs[val_docs:][:max_docs], docs[:val_docs]
+    else:
+        try:
+            from datasets import load_dataset
+        except ImportError as exc:
+            raise click.ClickException("TinyStories needs: pip install -e '.[train-data]'") from exc
+        ds = load_dataset("roneneldan/TinyStories")
+        train_split = ds["train"] if max_docs is None else ds["train"].select(range(max_docs))
+        train_docs = train_split["text"]
+        val_texts = ds["validation"].select(range(min(val_docs, len(ds["validation"]))))["text"]
+    counts = train_data.prepare_dataset(train_docs, val_texts, out_dir, tokenizer)
+    click.echo(f"wrote {out_dir}: {counts['train_tokens']:,} train / {counts['val_tokens']:,} val tokens "
+               f"({tokenizer})")
 
 
 if __name__ == "__main__":
