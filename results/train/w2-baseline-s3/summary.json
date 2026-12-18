@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "finished_at": "2026-12-18T01:21:49+00:00",
+  "run_name": "w2-baseline-s3",
+  "group": "w2",
+  "variant": "baseline",
+  "comparison_key": "74e158252c0e",
+  "config": {
+    "run_name": "w2-baseline-s3",
+    "group": "w2",
+    "variant": "baseline",
+    "out_dir": "results/train",
+    "model": {
+      "n_layer": 8,
+      "n_head": 8,
+      "d_model": 512,
+      "block_size": 512,
+      "vocab_size": 50304
+    },
+    "data_dir": "data/tinystories",
+    "synthetic_tokens": 200000,
+    "strategy": "ddp",
+    "precision": "bf16",
+    "bucket_cap_mb": 25.0,
+    "grad_accum": 1,
+    "no_sync": true,
+    "act_ckpt": false,
+    "compile": false,
+    "micro_batch": 16,
+    "max_steps": 1000,
+    "lr": 0.0006,
+    "min_lr_frac": 0.1,
+    "warmup_steps": 100,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "seed": 3,
+    "num_workers": 4,
+    "pin_memory": true,
+    "prefetch_factor": 2,
+    "log_every": 20,
+    "skip_steps": 40,
+    "eval_every": 100,
+    "eval_sequences": 512,
+    "profile_start": 60,
+    "profile_steps": 5,
+    "peak_tflops": null,
+    "backend": "auto",
+    "fault": {
+      "straggler_rank": -1,
+      "straggler_ms": 0.0,
+      "loader_delay_ms": 0.0
+    }
+  },
+  "env": {
+    "hostname": "9ea87493d087",
+    "python": "3.12.16",
+    "torch": "2.16.0+cu132",
+    "cuda": "13.2",
+    "nccl": "2.32.3",
+    "backend": "nccl",
+    "world_size": 2,
+    "devices": [
+      "NVIDIA GeForce RTX 3090",
+      "NVIDIA GeForce RTX 3090"
+    ],
+    "driver": "615.71.09\n615.71.09",
+    "topology": "\u001b[4mGPU0\tGPU1\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tNODE\t32-63,96-127\t1\t\tN/A\nGPU1\tNODE\t X \t32-63,96-127\t1\t\tN/A\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks",
+    "perflens_git_sha": "3e99cb5de2f62e025fbbee0a46e800cea055f524"
+  },
+  "model": {
+    "n_params": 50975744,
+    "flops_per_token": 331020288.0
+  },
+  "throughput": {
+    "tokens_per_step": 16384,
+    "step_ms": 151.3773357248283,
+    "tokens_per_s": 108232.84688919756,
+    "tokens_per_s_per_gpu": 54116.42344459878,
+    "mfu": null,
+    "intervals_used": 47,
+    "includes_profiled_steps": false
+  },
+  "memory": {
+    "peak_mem_mib": [
+      7571.50927734375,
+      7571.50927734375
+    ]
+  },
+  "gpu_util_pct": [
+    98.63782051282051,
+    98.88745980707395
+  ],
+  "ranks": [
+    {
+      "rank": 0,
+      "step_ms": 151.36788439995144,
+      "data_wait_ms": 0.31107530230656266,
+      "forward_ms": 27.171145629882812,
+      "backward_ms": 118.45073471069335,
+      "optimizer_ms": 5.70060966014862,
+      "window": {
+        "steps": 5,
+        "source": "cuda",
+        "compute_ms": 98.85037519999942,
+        "comm_ms": 83.50582380000003,
+        "exposed_comm_ms": 53.26038079999987,
+        "memcpy_ms": 2.686799799999864,
+        "comm_calls_per_step": 8.0
+      }
+    },
+    {
+      "rank": 1,
+      "step_ms": 151.38678704970516,
+      "data_wait_ms": 0.3398279528482817,
+      "forward_ms": 27.085685157775877,
+      "backward_ms": 118.54494514465333,
+      "optimizer_ms": 5.70064959526062,
+      "window": {
+        "steps": 5,
+        "source": "cuda",
+        "compute_ms": 94.0134983999997,
+        "comm_ms": 84.3243848,
+        "exposed_comm_ms": 55.00266620000038,
+        "memcpy_ms": 2.716298999999881,
+        "comm_calls_per_step": 8.0
+      }
+    }
+  ],
+  "param_checksums": [
+    54162.875791128514,
+    54162.875791128514
+  ],
+  "quality": {
+    "evals": [
+      {
+        "step": 100,
+        "tokens": 1638400,
+        "train_wall_s": 17.74290947598638,
+        "val_loss": 4.1010324358940125
+      },
+      {
+        "step": 200,
+        "tokens": 3276800,
+        "train_wall_s": 32.84304626501398,
+        "val_loss": 3.5421043559908867
+      },
+      {
+        "step": 300,
+        "tokens": 4915200,
+        "train_wall_s": 47.99892687602551,
+        "val_loss": 3.1698419749736786
+      },
+      {
+        "step": 400,
+        "tokens": 6553600,
+        "train_wall_s": 63.12657602201216,
+        "val_loss": 2.90911565721035
+      },
+      {
+        "step": 500,
+        "tokens": 8192000,
+        "train_wall_s": 78.27933257300174,
+        "val_loss": 2.7227393984794617
+      },
+      {
+        "step": 600,
+        "tokens": 9830400,
+        "train_wall_s": 93.43114931802847,
+        "val_loss": 2.5841079354286194
+      },
+      {
+        "step": 700,
+        "tokens": 11468800,
+        "train_wall_s": 108.50608097805525,
+        "val_loss": 2.485654942691326
+      },
+      {
+        "step": 800,
+        "tokens": 13107200,
+        "train_wall_s": 123.66793245502049,
+        "val_loss": 2.40847148001194
+      },
+      {
+        "step": 900,
+        "tokens": 14745600,
+        "train_wall_s": 138.82370751001872,
+        "val_loss": 2.3579943478107452
+      },
+      {
+        "step": 1000,
+        "tokens": 16384000,
+        "train_wall_s": 153.809163427999,
+        "val_loss": 2.3282177597284317
+      }
+    ],
+    "final_val_loss": 2.3282177597284317,
+    "train_wall_s": 153.809163427999
+  },
+  "diagnosis": [
+    {
+      "kind": "communication",
+      "summary": "communication: 54.1 ms/step (36%) of collective time is not overlapped with compute (overlap more, sync less often, or use a faster interconnect)",
+      "evidence": {
+        "exposed_comm_ms": 54.13,
+        "step_ms": 151.38
+      }
+    }
+  ],
+  "fault": {
+    "straggler_rank": -1,
+    "straggler_ms": 0.0,
+    "loader_delay_ms": 0.0
+  }
+}

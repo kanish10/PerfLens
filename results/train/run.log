@@ -1,0 +1,879 @@
+=== torchrun x2 --set run_name=w2-baseline-s1 --set group=w2 --set variant=baseline --set seed=1
+W1218 01:13:15.081000 2291 torch/distributed/run.py:982] 
+W1218 01:13:15.081000 2291 torch/distributed/run.py:982] *****************************************
+W1218 01:13:15.081000 2291 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1218 01:13:15.081000 2291 torch/distributed/run.py:982] *****************************************
+step 60/1000  loss 4.7606  109,193 tok/s  150.0 ms/step
+USDT:2026-12-18 01:13:30 2360:2360 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:13:30 2361:2361 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:13:31 2361:2361 SyncActivityProfilerHandler.cpp:48] profiler_stop
+USDT:2026-12-18 01:13:31 2360:2360 SyncActivityProfilerHandler.cpp:48] profiler_stop
+step 80/1000  loss 4.3475  66,319 tok/s  247.0 ms/step
+step 100/1000  loss 4.0301  110,861 tok/s  147.8 ms/step
+eval @ step 100: val loss 4.1029
+step 120/1000  loss 3.9627  111,554 tok/s  146.9 ms/step
+step 140/1000  loss 3.8742  111,377 tok/s  147.1 ms/step
+step 160/1000  loss 3.6314  109,159 tok/s  150.1 ms/step
+step 180/1000  loss 3.6829  108,955 tok/s  150.4 ms/step
+step 200/1000  loss 3.4882  112,571 tok/s  145.5 ms/step
+eval @ step 200: val loss 3.5365
+step 220/1000  loss 3.4577  112,313 tok/s  145.9 ms/step
+step 240/1000  loss 3.1906  109,133 tok/s  150.1 ms/step
+step 260/1000  loss 3.2792  108,800 tok/s  150.6 ms/step
+step 280/1000  loss 3.2550  110,049 tok/s  148.9 ms/step
+step 300/1000  loss 3.1221  108,795 tok/s  150.6 ms/step
+eval @ step 300: val loss 3.1611
+step 320/1000  loss 3.0008  108,814 tok/s  150.6 ms/step
+step 340/1000  loss 2.9645  108,677 tok/s  150.8 ms/step
+step 360/1000  loss 2.7750  108,632 tok/s  150.8 ms/step
+step 380/1000  loss 2.8961  108,734 tok/s  150.7 ms/step
+step 400/1000  loss 2.8490  108,590 tok/s  150.9 ms/step
+eval @ step 400: val loss 2.9074
+step 420/1000  loss 2.7887  109,028 tok/s  150.3 ms/step
+step 440/1000  loss 2.9070  109,089 tok/s  150.2 ms/step
+step 460/1000  loss 2.8089  110,031 tok/s  148.9 ms/step
+step 480/1000  loss 2.6598  109,092 tok/s  150.2 ms/step
+step 500/1000  loss 2.6955  109,007 tok/s  150.3 ms/step
+eval @ step 500: val loss 2.7278
+step 520/1000  loss 2.6546  109,067 tok/s  150.2 ms/step
+step 540/1000  loss 2.5971  109,005 tok/s  150.3 ms/step
+step 560/1000  loss 2.6288  111,254 tok/s  147.3 ms/step
+step 580/1000  loss 2.5126  110,051 tok/s  148.9 ms/step
+step 600/1000  loss 2.5681  110,414 tok/s  148.4 ms/step
+eval @ step 600: val loss 2.5931
+step 620/1000  loss 2.4506  109,297 tok/s  149.9 ms/step
+step 640/1000  loss 2.4964  109,944 tok/s  149.0 ms/step
+step 660/1000  loss 2.5497  110,720 tok/s  148.0 ms/step
+step 680/1000  loss 2.4950  109,526 tok/s  149.6 ms/step
+step 700/1000  loss 2.4708  108,641 tok/s  150.8 ms/step
+eval @ step 700: val loss 2.4894
+step 720/1000  loss 2.4640  108,528 tok/s  151.0 ms/step
+step 740/1000  loss 2.4616  108,564 tok/s  150.9 ms/step
+step 760/1000  loss 2.3144  108,606 tok/s  150.9 ms/step
+step 780/1000  loss 2.3827  108,923 tok/s  150.4 ms/step
+step 800/1000  loss 2.3312  109,739 tok/s  149.3 ms/step
+eval @ step 800: val loss 2.4152
+step 820/1000  loss 2.2574  109,280 tok/s  149.9 ms/step
+step 840/1000  loss 2.3117  109,648 tok/s  149.4 ms/step
+step 860/1000  loss 2.4027  108,347 tok/s  151.2 ms/step
+step 880/1000  loss 2.3053  109,924 tok/s  149.0 ms/step
+step 900/1000  loss 2.3318  108,301 tok/s  151.3 ms/step
+eval @ step 900: val loss 2.3645
+step 920/1000  loss 2.2319  108,436 tok/s  151.1 ms/step
+step 940/1000  loss 2.2175  108,947 tok/s  150.4 ms/step
+step 960/1000  loss 2.3344  110,074 tok/s  148.8 ms/step
+step 980/1000  loss 2.2493  108,936 tok/s  150.4 ms/step
+step 1000/1000  loss 2.3407  109,511 tok/s  149.6 ms/step
+eval @ step 1000: val loss 2.3338
+wrote results/train/w2-baseline-s1/summary.json
+=== torchrun x2 --set run_name=w2-baseline-s2 --set group=w2 --set variant=baseline --set seed=2
+W1218 01:16:07.421000 2470 torch/distributed/run.py:982] 
+W1218 01:16:07.421000 2470 torch/distributed/run.py:982] *****************************************
+W1218 01:16:07.421000 2470 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1218 01:16:07.421000 2470 torch/distributed/run.py:982] *****************************************
+step 60/1000  loss 4.7356  108,829 tok/s  150.5 ms/step
+USDT:2026-12-18 01:16:22 2539:2539 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:16:22 2540:2540 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:16:23 2539:2539 SyncActivityProfilerHandler.cpp:48] profiler_stop
+USDT:2026-12-18 01:16:23 2540:2540 SyncActivityProfilerHandler.cpp:48] profiler_stop
+step 80/1000  loss 4.3012  63,608 tok/s  257.6 ms/step
+step 100/1000  loss 4.1466  108,420 tok/s  151.1 ms/step
+eval @ step 100: val loss 4.0990
+step 120/1000  loss 3.9063  108,751 tok/s  150.7 ms/step
+step 140/1000  loss 3.8474  108,314 tok/s  151.3 ms/step
+step 160/1000  loss 3.6768  109,036 tok/s  150.3 ms/step
+step 180/1000  loss 3.5716  109,647 tok/s  149.4 ms/step
+step 200/1000  loss 3.4919  108,214 tok/s  151.4 ms/step
+eval @ step 200: val loss 3.5358
+step 220/1000  loss 3.3939  108,965 tok/s  150.4 ms/step
+step 240/1000  loss 3.2867  109,480 tok/s  149.7 ms/step
+step 260/1000  loss 3.2011  108,126 tok/s  151.5 ms/step
+step 280/1000  loss 3.1658  108,246 tok/s  151.4 ms/step
+step 300/1000  loss 3.0886  109,311 tok/s  149.9 ms/step
+eval @ step 300: val loss 3.1621
+step 320/1000  loss 2.9996  109,015 tok/s  150.3 ms/step
+step 340/1000  loss 3.0523  108,739 tok/s  150.7 ms/step
+step 360/1000  loss 2.9629  108,163 tok/s  151.5 ms/step
+step 380/1000  loss 2.8724  108,301 tok/s  151.3 ms/step
+step 400/1000  loss 2.8692  109,304 tok/s  149.9 ms/step
+eval @ step 400: val loss 2.9003
+step 420/1000  loss 2.8804  108,013 tok/s  151.7 ms/step
+step 440/1000  loss 2.7804  108,182 tok/s  151.4 ms/step
+step 460/1000  loss 2.6933  108,210 tok/s  151.4 ms/step
+step 480/1000  loss 2.7123  109,966 tok/s  149.0 ms/step
+step 500/1000  loss 2.7425  107,909 tok/s  151.8 ms/step
+eval @ step 500: val loss 2.7187
+step 520/1000  loss 2.6053  108,111 tok/s  151.5 ms/step
+step 540/1000  loss 2.6173  114,223 tok/s  143.4 ms/step
+step 560/1000  loss 2.6175  108,897 tok/s  150.5 ms/step
+step 580/1000  loss 2.5246  110,897 tok/s  147.7 ms/step
+step 600/1000  loss 2.5011  108,191 tok/s  151.4 ms/step
+eval @ step 600: val loss 2.5895
+step 620/1000  loss 2.5057  108,758 tok/s  150.6 ms/step
+step 640/1000  loss 2.5257  108,959 tok/s  150.4 ms/step
+step 660/1000  loss 2.4741  108,272 tok/s  151.3 ms/step
+step 680/1000  loss 2.4431  108,202 tok/s  151.4 ms/step
+step 700/1000  loss 2.4148  108,277 tok/s  151.3 ms/step
+eval @ step 700: val loss 2.4865
+step 720/1000  loss 2.4894  107,991 tok/s  151.7 ms/step
+step 740/1000  loss 2.4086  109,504 tok/s  149.6 ms/step
+step 760/1000  loss 2.4432  108,795 tok/s  150.6 ms/step
+step 780/1000  loss 2.4068  111,139 tok/s  147.4 ms/step
+step 800/1000  loss 2.3020  109,028 tok/s  150.3 ms/step
+eval @ step 800: val loss 2.4183
+step 820/1000  loss 2.3670  108,184 tok/s  151.4 ms/step
+step 840/1000  loss 2.3559  109,489 tok/s  149.6 ms/step
+step 860/1000  loss 2.3794  108,171 tok/s  151.5 ms/step
+step 880/1000  loss 2.4239  109,693 tok/s  149.4 ms/step
+step 900/1000  loss 2.4517  108,944 tok/s  150.4 ms/step
+eval @ step 900: val loss 2.3678
+step 920/1000  loss 2.2679  108,146 tok/s  151.5 ms/step
+step 940/1000  loss 2.3671  108,175 tok/s  151.5 ms/step
+step 960/1000  loss 2.2863  108,343 tok/s  151.2 ms/step
+step 980/1000  loss 2.2056  108,169 tok/s  151.5 ms/step
+step 1000/1000  loss 2.2383  108,189 tok/s  151.4 ms/step
+eval @ step 1000: val loss 2.3346
+wrote results/train/w2-baseline-s2/summary.json
+=== torchrun x2 --set run_name=w2-baseline-s3 --set group=w2 --set variant=baseline --set seed=3
+W1218 01:19:00.770000 2718 torch/distributed/run.py:982] 
+W1218 01:19:00.770000 2718 torch/distributed/run.py:982] *****************************************
+W1218 01:19:00.770000 2718 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1218 01:19:00.770000 2718 torch/distributed/run.py:982] *****************************************
+step 60/1000  loss 4.8142  111,156 tok/s  147.4 ms/step
+USDT:2026-12-18 01:19:15 2787:2787 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:19:15 2788:2788 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:19:16 2788:2788 SyncActivityProfilerHandler.cpp:48] profiler_stop
+USDT:2026-12-18 01:19:16 2787:2787 SyncActivityProfilerHandler.cpp:48] profiler_stop
+step 80/1000  loss 4.3336  63,709 tok/s  257.2 ms/step
+step 100/1000  loss 4.0399  108,408 tok/s  151.1 ms/step
+eval @ step 100: val loss 4.1010
+step 120/1000  loss 3.8731  108,127 tok/s  151.5 ms/step
+step 140/1000  loss 3.8079  108,857 tok/s  150.5 ms/step
+step 160/1000  loss 3.7356  108,418 tok/s  151.1 ms/step
+step 180/1000  loss 3.6034  109,162 tok/s  150.1 ms/step
+step 200/1000  loss 3.5267  108,295 tok/s  151.3 ms/step
+eval @ step 200: val loss 3.5421
+step 220/1000  loss 3.4124  108,199 tok/s  151.4 ms/step
+step 240/1000  loss 3.4014  108,063 tok/s  151.6 ms/step
+step 260/1000  loss 3.3260  108,223 tok/s  151.4 ms/step
+step 280/1000  loss 3.1565  108,241 tok/s  151.4 ms/step
+step 300/1000  loss 3.2180  108,123 tok/s  151.5 ms/step
+eval @ step 300: val loss 3.1698
+step 320/1000  loss 3.0186  108,283 tok/s  151.3 ms/step
+step 340/1000  loss 3.0459  108,211 tok/s  151.4 ms/step
+step 360/1000  loss 2.9651  108,438 tok/s  151.1 ms/step
+step 380/1000  loss 2.7689  108,670 tok/s  150.8 ms/step
+step 400/1000  loss 2.8402  108,259 tok/s  151.3 ms/step
+eval @ step 400: val loss 2.9091
+step 420/1000  loss 2.8761  107,898 tok/s  151.8 ms/step
+step 440/1000  loss 2.6987  108,264 tok/s  151.3 ms/step
+step 460/1000  loss 2.7555  108,096 tok/s  151.6 ms/step
+step 480/1000  loss 2.7441  108,500 tok/s  151.0 ms/step
+step 500/1000  loss 2.6334  108,199 tok/s  151.4 ms/step
+eval @ step 500: val loss 2.7227
+step 520/1000  loss 2.5731  108,023 tok/s  151.7 ms/step
+step 540/1000  loss 2.6269  108,233 tok/s  151.4 ms/step
+step 560/1000  loss 2.6325  108,384 tok/s  151.2 ms/step
+step 580/1000  loss 2.5910  108,123 tok/s  151.5 ms/step
+step 600/1000  loss 2.6228  108,220 tok/s  151.4 ms/step
+eval @ step 600: val loss 2.5841
+step 620/1000  loss 2.4452  109,645 tok/s  149.4 ms/step
+step 640/1000  loss 2.4334  108,087 tok/s  151.6 ms/step
+step 660/1000  loss 2.4980  108,132 tok/s  151.5 ms/step
+step 680/1000  loss 2.4370  109,623 tok/s  149.5 ms/step
+step 700/1000  loss 2.4349  108,288 tok/s  151.3 ms/step
+eval @ step 700: val loss 2.4857
+step 720/1000  loss 2.3032  108,182 tok/s  151.4 ms/step
+step 740/1000  loss 2.3239  108,161 tok/s  151.5 ms/step
+step 760/1000  loss 2.3477  108,215 tok/s  151.4 ms/step
+step 780/1000  loss 2.3839  108,063 tok/s  151.6 ms/step
+step 800/1000  loss 2.4404  108,017 tok/s  151.7 ms/step
+eval @ step 800: val loss 2.4085
+step 820/1000  loss 2.3083  108,140 tok/s  151.5 ms/step
+step 840/1000  loss 2.2418  108,051 tok/s  151.6 ms/step
+step 860/1000  loss 2.3290  108,076 tok/s  151.6 ms/step
+step 880/1000  loss 2.3862  108,243 tok/s  151.4 ms/step
+step 900/1000  loss 2.2613  108,336 tok/s  151.2 ms/step
+eval @ step 900: val loss 2.3580
+step 920/1000  loss 2.3070  108,441 tok/s  151.1 ms/step
+step 940/1000  loss 2.2365  108,317 tok/s  151.3 ms/step
+step 960/1000  loss 2.2404  113,093 tok/s  144.9 ms/step
+step 980/1000  loss 2.2646  109,118 tok/s  150.1 ms/step
+step 1000/1000  loss 2.3977  108,179 tok/s  151.5 ms/step
+eval @ step 1000: val loss 2.3282
+wrote results/train/w2-baseline-s3/summary.json
+=== torchrun x1 --set run_name=scale-1gpu --set group=scaling --set variant=1gpu
+step 60/1000  loss 4.8944  96,421 tok/s  85.0 ms/step
+USDT:2026-12-18 01:22:05 3012:3012 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:22:05 3012:3012 SyncActivityProfilerHandler.cpp:48] profiler_stop
+step 80/1000  loss 4.4260  42,613 tok/s  192.2 ms/step
+step 100/1000  loss 4.2361  96,415 tok/s  85.0 ms/step
+eval @ step 100: val loss 4.2281
+step 120/1000  loss 4.0061  96,357 tok/s  85.0 ms/step
+step 140/1000  loss 4.0364  96,339 tok/s  85.0 ms/step
+step 160/1000  loss 4.0095  96,263 tok/s  85.1 ms/step
+step 180/1000  loss 3.8931  96,235 tok/s  85.1 ms/step
+step 200/1000  loss 3.7140  96,201 tok/s  85.2 ms/step
+eval @ step 200: val loss 3.7916
+step 220/1000  loss 3.5704  96,138 tok/s  85.2 ms/step
+step 240/1000  loss 3.6542  96,211 tok/s  85.1 ms/step
+step 260/1000  loss 3.6135  96,189 tok/s  85.2 ms/step
+step 280/1000  loss 3.5364  96,149 tok/s  85.2 ms/step
+step 300/1000  loss 3.4696  96,194 tok/s  85.2 ms/step
+eval @ step 300: val loss 3.4756
+step 320/1000  loss 3.2432  96,195 tok/s  85.2 ms/step
+step 340/1000  loss 3.1946  96,174 tok/s  85.2 ms/step
+step 360/1000  loss 3.3460  96,133 tok/s  85.2 ms/step
+step 380/1000  loss 3.3143  96,159 tok/s  85.2 ms/step
+step 400/1000  loss 3.1779  96,122 tok/s  85.2 ms/step
+eval @ step 400: val loss 3.2228
+step 420/1000  loss 3.1047  96,112 tok/s  85.2 ms/step
+step 440/1000  loss 3.1545  96,121 tok/s  85.2 ms/step
+step 460/1000  loss 3.0446  96,147 tok/s  85.2 ms/step
+step 480/1000  loss 2.8284  96,128 tok/s  85.2 ms/step
+step 500/1000  loss 2.9511  96,108 tok/s  85.2 ms/step
+eval @ step 500: val loss 3.0361
+step 520/1000  loss 3.0151  96,145 tok/s  85.2 ms/step
+step 540/1000  loss 2.9555  96,111 tok/s  85.2 ms/step
+step 560/1000  loss 2.9977  96,115 tok/s  85.2 ms/step
+step 580/1000  loss 2.8294  96,140 tok/s  85.2 ms/step
+step 600/1000  loss 2.7801  96,158 tok/s  85.2 ms/step
+eval @ step 600: val loss 2.8886
+step 620/1000  loss 2.7467  96,122 tok/s  85.2 ms/step
+step 640/1000  loss 2.6771  96,150 tok/s  85.2 ms/step
+step 660/1000  loss 2.7389  96,124 tok/s  85.2 ms/step
+step 680/1000  loss 2.6049  96,118 tok/s  85.2 ms/step
+step 700/1000  loss 2.7306  96,127 tok/s  85.2 ms/step
+eval @ step 700: val loss 2.7906
+step 720/1000  loss 2.5513  96,045 tok/s  85.3 ms/step
+step 740/1000  loss 2.8340  96,138 tok/s  85.2 ms/step
+step 760/1000  loss 2.6937  96,117 tok/s  85.2 ms/step
+step 780/1000  loss 2.7170  96,099 tok/s  85.2 ms/step
+step 800/1000  loss 2.5954  96,122 tok/s  85.2 ms/step
+eval @ step 800: val loss 2.7073
+step 820/1000  loss 2.6476  96,114 tok/s  85.2 ms/step
+step 840/1000  loss 2.5928  96,093 tok/s  85.3 ms/step
+step 860/1000  loss 2.5865  96,103 tok/s  85.2 ms/step
+step 880/1000  loss 2.7298  96,105 tok/s  85.2 ms/step
+step 900/1000  loss 2.5960  96,073 tok/s  85.3 ms/step
+eval @ step 900: val loss 2.6569
+step 920/1000  loss 2.6400  96,108 tok/s  85.2 ms/step
+step 940/1000  loss 2.5940  96,128 tok/s  85.2 ms/step
+step 960/1000  loss 2.5153  96,085 tok/s  85.3 ms/step
+step 980/1000  loss 2.5983  96,100 tok/s  85.2 ms/step
+step 1000/1000  loss 2.5967  96,084 tok/s  85.3 ms/step
+eval @ step 1000: val loss 2.6232
+wrote results/train/scale-1gpu/summary.json
+=== torchrun x2 --set run_name=w2-fp32 --set group=w2 --set variant=fp32 --set precision=fp32
+W1218 01:23:41.673000 3172 torch/distributed/run.py:982] 
+W1218 01:23:41.673000 3172 torch/distributed/run.py:982] *****************************************
+W1218 01:23:41.673000 3172 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1218 01:23:41.673000 3172 torch/distributed/run.py:982] *****************************************
+step 60/1000  loss 4.7568  65,608 tok/s  249.7 ms/step
+USDT:2026-12-18 01:24:02 3247:3247 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:24:02 3246:3246 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:24:04 3247:3247 SyncActivityProfilerHandler.cpp:48] profiler_stop
+USDT:2026-12-18 01:24:04 3246:3246 SyncActivityProfilerHandler.cpp:48] profiler_stop
+step 80/1000  loss 4.3437  46,888 tok/s  349.4 ms/step
+step 100/1000  loss 4.0322  65,332 tok/s  250.8 ms/step
+eval @ step 100: val loss 4.1066
+step 120/1000  loss 3.9648  65,289 tok/s  250.9 ms/step
+step 140/1000  loss 3.8733  65,457 tok/s  250.3 ms/step
+step 160/1000  loss 3.6386  65,055 tok/s  251.8 ms/step
+step 180/1000  loss 3.6983  65,180 tok/s  251.4 ms/step
+step 200/1000  loss 3.4985  65,126 tok/s  251.6 ms/step
+eval @ step 200: val loss 3.5518
+step 220/1000  loss 3.4627  65,062 tok/s  251.8 ms/step
+step 240/1000  loss 3.1994  65,175 tok/s  251.4 ms/step
+step 260/1000  loss 3.2925  65,360 tok/s  250.7 ms/step
+step 280/1000  loss 3.2660  65,297 tok/s  250.9 ms/step
+step 300/1000  loss 3.1315  65,100 tok/s  251.7 ms/step
+eval @ step 300: val loss 3.1657
+step 320/1000  loss 3.0092  64,918 tok/s  252.4 ms/step
+step 340/1000  loss 2.9642  64,923 tok/s  252.4 ms/step
+step 360/1000  loss 2.7833  65,019 tok/s  252.0 ms/step
+step 380/1000  loss 2.8913  65,122 tok/s  251.6 ms/step
+step 400/1000  loss 2.8433  65,135 tok/s  251.5 ms/step
+eval @ step 400: val loss 2.9089
+step 420/1000  loss 2.7905  65,098 tok/s  251.7 ms/step
+step 440/1000  loss 2.9065  65,252 tok/s  251.1 ms/step
+step 460/1000  loss 2.8028  65,056 tok/s  251.8 ms/step
+step 480/1000  loss 2.6612  65,208 tok/s  251.3 ms/step
+step 500/1000  loss 2.6994  65,163 tok/s  251.4 ms/step
+eval @ step 500: val loss 2.7280
+step 520/1000  loss 2.6502  65,081 tok/s  251.7 ms/step
+step 540/1000  loss 2.5978  65,037 tok/s  251.9 ms/step
+step 560/1000  loss 2.6272  65,255 tok/s  251.1 ms/step
+step 580/1000  loss 2.5146  65,043 tok/s  251.9 ms/step
+step 600/1000  loss 2.5641  65,172 tok/s  251.4 ms/step
+eval @ step 600: val loss 2.5939
+step 620/1000  loss 2.4485  65,027 tok/s  252.0 ms/step
+step 640/1000  loss 2.4996  65,091 tok/s  251.7 ms/step
+step 660/1000  loss 2.5369  64,957 tok/s  252.2 ms/step
+step 680/1000  loss 2.4926  65,023 tok/s  252.0 ms/step
+step 700/1000  loss 2.4760  65,061 tok/s  251.8 ms/step
+eval @ step 700: val loss 2.4911
+step 720/1000  loss 2.4563  65,086 tok/s  251.7 ms/step
+step 740/1000  loss 2.4629  65,285 tok/s  251.0 ms/step
+step 760/1000  loss 2.3128  65,035 tok/s  251.9 ms/step
+step 780/1000  loss 2.3866  65,192 tok/s  251.3 ms/step
+step 800/1000  loss 2.3337  65,346 tok/s  250.7 ms/step
+eval @ step 800: val loss 2.4143
+step 820/1000  loss 2.2519  65,092 tok/s  251.7 ms/step
+step 840/1000  loss 2.3112  64,989 tok/s  252.1 ms/step
+step 860/1000  loss 2.4076  65,190 tok/s  251.3 ms/step
+step 880/1000  loss 2.3046  65,055 tok/s  251.8 ms/step
+step 900/1000  loss 2.3302  65,071 tok/s  251.8 ms/step
+eval @ step 900: val loss 2.3629
+step 920/1000  loss 2.2290  65,042 tok/s  251.9 ms/step
+step 940/1000  loss 2.2105  65,069 tok/s  251.8 ms/step
+step 960/1000  loss 2.3305  65,106 tok/s  251.7 ms/step
+step 980/1000  loss 2.2475  65,067 tok/s  251.8 ms/step
+step 1000/1000  loss 2.3361  64,921 tok/s  252.4 ms/step
+eval @ step 1000: val loss 2.3318
+wrote results/train/w2-fp32/summary.json
+=== torchrun x2 --set run_name=w2-bucket5 --set group=w2 --set variant=bucket5mb --set bucket_cap_mb=5
+W1218 01:28:29.592000 3529 torch/distributed/run.py:982] 
+W1218 01:28:29.592000 3529 torch/distributed/run.py:982] *****************************************
+W1218 01:28:29.592000 3529 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1218 01:28:29.592000 3529 torch/distributed/run.py:982] *****************************************
+step 60/1000  loss 4.7508  110,207 tok/s  148.7 ms/step
+USDT:2026-12-18 01:28:44 3603:3603 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:28:44 3604:3604 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:28:45 3603:3603 SyncActivityProfilerHandler.cpp:48] profiler_stop
+USDT:2026-12-18 01:28:45 3604:3604 SyncActivityProfilerHandler.cpp:48] profiler_stop
+step 80/1000  loss 4.3524  63,232 tok/s  259.1 ms/step
+step 100/1000  loss 4.0239  110,202 tok/s  148.7 ms/step
+eval @ step 100: val loss 4.0980
+step 120/1000  loss 3.9587  110,128 tok/s  148.8 ms/step
+step 140/1000  loss 3.8684  110,017 tok/s  148.9 ms/step
+step 160/1000  loss 3.6325  111,797 tok/s  146.6 ms/step
+step 180/1000  loss 3.6798  110,200 tok/s  148.7 ms/step
+step 200/1000  loss 3.4857  110,137 tok/s  148.8 ms/step
+eval @ step 200: val loss 3.5313
+step 220/1000  loss 3.4507  109,942 tok/s  149.0 ms/step
+step 240/1000  loss 3.1824  110,218 tok/s  148.7 ms/step
+step 260/1000  loss 3.2766  109,952 tok/s  149.0 ms/step
+step 280/1000  loss 3.2544  110,062 tok/s  148.9 ms/step
+step 300/1000  loss 3.1207  110,053 tok/s  148.9 ms/step
+eval @ step 300: val loss 3.1570
+step 320/1000  loss 2.9910  109,957 tok/s  149.0 ms/step
+step 340/1000  loss 2.9603  109,888 tok/s  149.1 ms/step
+step 360/1000  loss 2.7662  109,920 tok/s  149.1 ms/step
+step 380/1000  loss 2.8863  110,134 tok/s  148.8 ms/step
+step 400/1000  loss 2.8470  109,961 tok/s  149.0 ms/step
+eval @ step 400: val loss 2.9023
+step 420/1000  loss 2.7768  109,943 tok/s  149.0 ms/step
+step 440/1000  loss 2.8974  109,806 tok/s  149.2 ms/step
+step 460/1000  loss 2.8008  110,043 tok/s  148.9 ms/step
+step 480/1000  loss 2.6606  110,531 tok/s  148.2 ms/step
+step 500/1000  loss 2.6982  109,993 tok/s  149.0 ms/step
+eval @ step 500: val loss 2.7270
+step 520/1000  loss 2.6505  110,027 tok/s  148.9 ms/step
+step 540/1000  loss 2.5898  109,934 tok/s  149.0 ms/step
+step 560/1000  loss 2.6265  109,979 tok/s  149.0 ms/step
+step 580/1000  loss 2.5125  109,983 tok/s  149.0 ms/step
+step 600/1000  loss 2.5639  109,962 tok/s  149.0 ms/step
+eval @ step 600: val loss 2.5907
+step 620/1000  loss 2.4441  109,982 tok/s  149.0 ms/step
+step 640/1000  loss 2.4923  109,787 tok/s  149.2 ms/step
+step 660/1000  loss 2.5430  110,155 tok/s  148.7 ms/step
+step 680/1000  loss 2.4922  111,625 tok/s  146.8 ms/step
+step 700/1000  loss 2.4649  110,136 tok/s  148.8 ms/step
+eval @ step 700: val loss 2.4874
+step 720/1000  loss 2.4563  109,956 tok/s  149.0 ms/step
+step 740/1000  loss 2.4630  109,875 tok/s  149.1 ms/step
+step 760/1000  loss 2.3148  110,091 tok/s  148.8 ms/step
+step 780/1000  loss 2.3839  110,008 tok/s  148.9 ms/step
+step 800/1000  loss 2.3332  110,027 tok/s  148.9 ms/step
+eval @ step 800: val loss 2.4145
+step 820/1000  loss 2.2539  109,907 tok/s  149.1 ms/step
+step 840/1000  loss 2.3090  110,173 tok/s  148.7 ms/step
+step 860/1000  loss 2.4053  110,054 tok/s  148.9 ms/step
+step 880/1000  loss 2.3055  109,869 tok/s  149.1 ms/step
+step 900/1000  loss 2.3317  110,070 tok/s  148.9 ms/step
+eval @ step 900: val loss 2.3638
+step 920/1000  loss 2.2312  109,955 tok/s  149.0 ms/step
+step 940/1000  loss 2.2166  109,846 tok/s  149.2 ms/step
+step 960/1000  loss 2.3347  110,001 tok/s  148.9 ms/step
+step 980/1000  loss 2.2490  110,693 tok/s  148.0 ms/step
+step 1000/1000  loss 2.3352  109,977 tok/s  149.0 ms/step
+eval @ step 1000: val loss 2.3343
+wrote results/train/w2-bucket5/summary.json
+=== torchrun x2 --set run_name=w2-bucket100 --set group=w2 --set variant=bucket100mb --set bucket_cap_mb=100
+W1218 01:31:20.866000 3763 torch/distributed/run.py:982] 
+W1218 01:31:20.866000 3763 torch/distributed/run.py:982] *****************************************
+W1218 01:31:20.866000 3763 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1218 01:31:20.866000 3763 torch/distributed/run.py:982] *****************************************
+step 60/1000  loss 4.7618  102,399 tok/s  160.0 ms/step
+USDT:2026-12-18 01:31:36 3833:3833 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:31:36 3832:3832 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:31:37 3832:3832 SyncActivityProfilerHandler.cpp:48] profiler_stop
+USDT:2026-12-18 01:31:37 3833:3833 SyncActivityProfilerHandler.cpp:48] profiler_stop
+step 80/1000  loss 4.3543  61,262 tok/s  267.4 ms/step
+step 100/1000  loss 4.0278  103,829 tok/s  157.8 ms/step
+eval @ step 100: val loss 4.1079
+step 120/1000  loss 3.9611  102,474 tok/s  159.9 ms/step
+step 140/1000  loss 3.8779  102,132 tok/s  160.4 ms/step
+step 160/1000  loss 3.6378  102,732 tok/s  159.5 ms/step
+step 180/1000  loss 3.6874  102,349 tok/s  160.1 ms/step
+step 200/1000  loss 3.4873  102,561 tok/s  159.7 ms/step
+eval @ step 200: val loss 3.5340
+step 220/1000  loss 3.4657  102,649 tok/s  159.6 ms/step
+step 240/1000  loss 3.1875  102,384 tok/s  160.0 ms/step
+step 260/1000  loss 3.2747  102,641 tok/s  159.6 ms/step
+step 280/1000  loss 3.2539  102,425 tok/s  160.0 ms/step
+step 300/1000  loss 3.1217  102,453 tok/s  159.9 ms/step
+eval @ step 300: val loss 3.1629
+step 320/1000  loss 2.9976  102,522 tok/s  159.8 ms/step
+step 340/1000  loss 2.9628  102,117 tok/s  160.4 ms/step
+step 360/1000  loss 2.7715  102,384 tok/s  160.0 ms/step
+step 380/1000  loss 2.8841  102,164 tok/s  160.4 ms/step
+step 400/1000  loss 2.8476  103,008 tok/s  159.1 ms/step
+eval @ step 400: val loss 2.9036
+step 420/1000  loss 2.7866  102,613 tok/s  159.7 ms/step
+step 440/1000  loss 2.8989  102,325 tok/s  160.1 ms/step
+step 460/1000  loss 2.8046  102,411 tok/s  160.0 ms/step
+step 480/1000  loss 2.6617  102,380 tok/s  160.0 ms/step
+step 500/1000  loss 2.6933  102,229 tok/s  160.3 ms/step
+eval @ step 500: val loss 2.7226
+step 520/1000  loss 2.6479  102,367 tok/s  160.1 ms/step
+step 540/1000  loss 2.5879  102,087 tok/s  160.5 ms/step
+step 560/1000  loss 2.6274  102,250 tok/s  160.2 ms/step
+step 580/1000  loss 2.5111  103,488 tok/s  158.3 ms/step
+step 600/1000  loss 2.5553  102,346 tok/s  160.1 ms/step
+eval @ step 600: val loss 2.5864
+step 620/1000  loss 2.4399  102,180 tok/s  160.3 ms/step
+step 640/1000  loss 2.4919  102,045 tok/s  160.6 ms/step
+step 660/1000  loss 2.5382  102,768 tok/s  159.4 ms/step
+step 680/1000  loss 2.4920  102,333 tok/s  160.1 ms/step
+step 700/1000  loss 2.4631  102,565 tok/s  159.7 ms/step
+eval @ step 700: val loss 2.4832
+step 720/1000  loss 2.4503  102,130 tok/s  160.4 ms/step
+step 740/1000  loss 2.4598  102,081 tok/s  160.5 ms/step
+step 760/1000  loss 2.3093  102,240 tok/s  160.3 ms/step
+step 780/1000  loss 2.3783  102,141 tok/s  160.4 ms/step
+step 800/1000  loss 2.3249  102,354 tok/s  160.1 ms/step
+eval @ step 800: val loss 2.4084
+step 820/1000  loss 2.2480  102,430 tok/s  160.0 ms/step
+step 840/1000  loss 2.3037  102,176 tok/s  160.4 ms/step
+step 860/1000  loss 2.4026  102,490 tok/s  159.9 ms/step
+step 880/1000  loss 2.3009  103,693 tok/s  158.0 ms/step
+step 900/1000  loss 2.3231  102,780 tok/s  159.4 ms/step
+eval @ step 900: val loss 2.3578
+step 920/1000  loss 2.2219  102,095 tok/s  160.5 ms/step
+step 940/1000  loss 2.2130  102,081 tok/s  160.5 ms/step
+step 960/1000  loss 2.3268  102,301 tok/s  160.2 ms/step
+step 980/1000  loss 2.2459  101,913 tok/s  160.8 ms/step
+step 1000/1000  loss 2.3354  103,042 tok/s  159.0 ms/step
+eval @ step 1000: val loss 2.3282
+wrote results/train/w2-bucket100/summary.json
+=== torchrun x2 --set run_name=w2-accum4-nosync --set group=w2 --set variant=accum4-nosync --set grad_accum=4 --set micro_batch=4 --set no_sync=true
+W1218 01:34:23.685000 3961 torch/distributed/run.py:982] 
+W1218 01:34:23.685000 3961 torch/distributed/run.py:982] *****************************************
+W1218 01:34:23.685000 3961 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1218 01:34:23.685000 3961 torch/distributed/run.py:982] *****************************************
+step 60/1000  loss 4.7516  96,720 tok/s  169.4 ms/step
+USDT:2026-12-18 01:34:39 4030:4030 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:34:40 4031:4031 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:34:41 4031:4031 SyncActivityProfilerHandler.cpp:48] profiler_stop
+USDT:2026-12-18 01:34:41 4030:4030 SyncActivityProfilerHandler.cpp:48] profiler_stop
+step 80/1000  loss 4.3609  31,098 tok/s  526.9 ms/step
+step 100/1000  loss 4.0213  96,609 tok/s  169.6 ms/step
+eval @ step 100: val loss 4.1039
+step 120/1000  loss 3.9600  96,412 tok/s  169.9 ms/step
+step 140/1000  loss 3.8750  96,726 tok/s  169.4 ms/step
+step 160/1000  loss 3.6364  97,087 tok/s  168.8 ms/step
+step 180/1000  loss 3.6914  96,829 tok/s  169.2 ms/step
+step 200/1000  loss 3.4962  96,791 tok/s  169.3 ms/step
+eval @ step 200: val loss 3.5403
+step 220/1000  loss 3.4604  97,616 tok/s  167.8 ms/step
+step 240/1000  loss 3.1972  96,545 tok/s  169.7 ms/step
+step 260/1000  loss 3.2915  96,178 tok/s  170.4 ms/step
+step 280/1000  loss 3.2647  96,646 tok/s  169.5 ms/step
+step 300/1000  loss 3.1297  96,460 tok/s  169.9 ms/step
+eval @ step 300: val loss 3.1651
+step 320/1000  loss 2.9996  96,571 tok/s  169.7 ms/step
+step 340/1000  loss 2.9677  96,634 tok/s  169.5 ms/step
+step 360/1000  loss 2.7773  96,565 tok/s  169.7 ms/step
+step 380/1000  loss 2.8946  96,586 tok/s  169.6 ms/step
+step 400/1000  loss 2.8495  97,343 tok/s  168.3 ms/step
+eval @ step 400: val loss 2.9050
+step 420/1000  loss 2.7865  96,564 tok/s  169.7 ms/step
+step 440/1000  loss 2.9039  96,391 tok/s  170.0 ms/step
+step 460/1000  loss 2.8046  96,007 tok/s  170.7 ms/step
+step 480/1000  loss 2.6556  96,439 tok/s  169.9 ms/step
+step 500/1000  loss 2.6982  96,344 tok/s  170.1 ms/step
+eval @ step 500: val loss 2.7295
+step 520/1000  loss 2.6508  96,275 tok/s  170.2 ms/step
+step 540/1000  loss 2.5922  96,425 tok/s  169.9 ms/step
+step 560/1000  loss 2.6263  96,265 tok/s  170.2 ms/step
+step 580/1000  loss 2.5147  96,622 tok/s  169.6 ms/step
+step 600/1000  loss 2.5631  96,321 tok/s  170.1 ms/step
+eval @ step 600: val loss 2.5926
+step 620/1000  loss 2.4476  96,230 tok/s  170.3 ms/step
+step 640/1000  loss 2.4959  96,252 tok/s  170.2 ms/step
+step 660/1000  loss 2.5425  96,239 tok/s  170.2 ms/step
+step 680/1000  loss 2.4981  100,089 tok/s  163.7 ms/step
+step 700/1000  loss 2.4657  96,215 tok/s  170.3 ms/step
+eval @ step 700: val loss 2.4901
+step 720/1000  loss 2.4535  99,293 tok/s  165.0 ms/step
+step 740/1000  loss 2.4650  97,562 tok/s  167.9 ms/step
+step 760/1000  loss 2.3087  97,630 tok/s  167.8 ms/step
+step 780/1000  loss 2.3795  96,717 tok/s  169.4 ms/step
+step 800/1000  loss 2.3225  96,723 tok/s  169.4 ms/step
+eval @ step 800: val loss 2.4142
+step 820/1000  loss 2.2557  96,938 tok/s  169.0 ms/step
+step 840/1000  loss 2.3102  96,564 tok/s  169.7 ms/step
+step 860/1000  loss 2.4031  98,491 tok/s  166.4 ms/step
+step 880/1000  loss 2.3090  97,012 tok/s  168.9 ms/step
+step 900/1000  loss 2.3293  97,144 tok/s  168.7 ms/step
+eval @ step 900: val loss 2.3626
+step 920/1000  loss 2.2324  98,105 tok/s  167.0 ms/step
+step 940/1000  loss 2.2178  96,163 tok/s  170.4 ms/step
+step 960/1000  loss 2.3334  96,497 tok/s  169.8 ms/step
+step 980/1000  loss 2.2501  96,422 tok/s  169.9 ms/step
+step 1000/1000  loss 2.3380  97,864 tok/s  167.4 ms/step
+eval @ step 1000: val loss 2.3330
+wrote results/train/w2-accum4-nosync/summary.json
+=== torchrun x2 --set run_name=w2-accum4-sync --set group=w2 --set variant=accum4-sync-every-micro --set grad_accum=4 --set micro_batch=4 --set no_sync=false
+W1218 01:37:42.865000 4200 torch/distributed/run.py:982] 
+W1218 01:37:42.865000 4200 torch/distributed/run.py:982] *****************************************
+W1218 01:37:42.865000 4200 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1218 01:37:42.865000 4200 torch/distributed/run.py:982] *****************************************
+step 60/1000  loss 4.7510  42,723 tok/s  383.5 ms/step
+USDT:2026-12-18 01:38:12 4272:4272 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:38:12 4271:4271 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:38:14 4272:4272 SyncActivityProfilerHandler.cpp:48] profiler_stop
+USDT:2026-12-18 01:38:14 4271:4271 SyncActivityProfilerHandler.cpp:48] profiler_stop
+step 80/1000  loss 4.3477  21,649 tok/s  756.8 ms/step
+step 100/1000  loss 4.0234  43,058 tok/s  380.5 ms/step
+eval @ step 100: val loss 4.1138
+step 120/1000  loss 3.9605  42,676 tok/s  383.9 ms/step
+step 140/1000  loss 3.8682  42,620 tok/s  384.4 ms/step
+step 160/1000  loss 3.6383  42,741 tok/s  383.3 ms/step
+step 180/1000  loss 3.6960  42,684 tok/s  383.8 ms/step
+step 200/1000  loss 3.4881  42,936 tok/s  381.6 ms/step
+eval @ step 200: val loss 3.5426
+step 220/1000  loss 3.4576  43,201 tok/s  379.3 ms/step
+step 240/1000  loss 3.1910  42,754 tok/s  383.2 ms/step
+step 260/1000  loss 3.2849  43,552 tok/s  376.2 ms/step
+step 280/1000  loss 3.2578  42,686 tok/s  383.8 ms/step
+step 300/1000  loss 3.1267  43,684 tok/s  375.1 ms/step
+eval @ step 300: val loss 3.1618
+step 320/1000  loss 3.0025  43,154 tok/s  379.7 ms/step
+step 340/1000  loss 2.9612  43,140 tok/s  379.8 ms/step
+step 360/1000  loss 2.7742  43,939 tok/s  372.9 ms/step
+step 380/1000  loss 2.8882  43,124 tok/s  379.9 ms/step
+step 400/1000  loss 2.8409  42,928 tok/s  381.7 ms/step
+eval @ step 400: val loss 2.9038
+step 420/1000  loss 2.7880  42,846 tok/s  382.4 ms/step
+step 440/1000  loss 2.9088  42,744 tok/s  383.3 ms/step
+step 460/1000  loss 2.8020  42,918 tok/s  381.8 ms/step
+step 480/1000  loss 2.6590  43,339 tok/s  378.0 ms/step
+step 500/1000  loss 2.6972  43,349 tok/s  378.0 ms/step
+eval @ step 500: val loss 2.7283
+step 520/1000  loss 2.6517  43,183 tok/s  379.4 ms/step
+step 540/1000  loss 2.5924  42,634 tok/s  384.3 ms/step
+step 560/1000  loss 2.6287  42,769 tok/s  383.1 ms/step
+step 580/1000  loss 2.5109  42,642 tok/s  384.2 ms/step
+step 600/1000  loss 2.5623  42,714 tok/s  383.6 ms/step
+eval @ step 600: val loss 2.5923
+step 620/1000  loss 2.4492  42,706 tok/s  383.6 ms/step
+step 640/1000  loss 2.5006  43,386 tok/s  377.6 ms/step
+step 660/1000  loss 2.5384  42,779 tok/s  383.0 ms/step
+step 680/1000  loss 2.4944  42,645 tok/s  384.2 ms/step
+step 700/1000  loss 2.4668  42,736 tok/s  383.4 ms/step
+eval @ step 700: val loss 2.4887
+step 720/1000  loss 2.4603  42,877 tok/s  382.1 ms/step
+step 740/1000  loss 2.4648  42,613 tok/s  384.5 ms/step
+step 760/1000  loss 2.3102  42,776 tok/s  383.0 ms/step
+step 780/1000  loss 2.3837  42,694 tok/s  383.8 ms/step
+step 800/1000  loss 2.3275  42,964 tok/s  381.3 ms/step
+eval @ step 800: val loss 2.4147
+step 820/1000  loss 2.2517  42,805 tok/s  382.8 ms/step
+step 840/1000  loss 2.3087  42,662 tok/s  384.0 ms/step
+step 860/1000  loss 2.4068  42,745 tok/s  383.3 ms/step
+step 880/1000  loss 2.3099  42,668 tok/s  384.0 ms/step
+step 900/1000  loss 2.3303  42,759 tok/s  383.2 ms/step
+eval @ step 900: val loss 2.3643
+step 920/1000  loss 2.2304  42,769 tok/s  383.1 ms/step
+step 940/1000  loss 2.2197  42,641 tok/s  384.2 ms/step
+step 960/1000  loss 2.3352  42,723 tok/s  383.5 ms/step
+step 980/1000  loss 2.2532  42,660 tok/s  384.1 ms/step
+step 1000/1000  loss 2.3413  42,748 tok/s  383.3 ms/step
+eval @ step 1000: val loss 2.3337
+wrote results/train/w2-accum4-sync/summary.json
+=== torchrun x2 --set run_name=w2-fsdp --set group=w2 --set variant=fsdp --set strategy=fsdp
+W1218 01:44:35.031000 4561 torch/distributed/run.py:982] 
+W1218 01:44:35.031000 4561 torch/distributed/run.py:982] *****************************************
+W1218 01:44:35.031000 4561 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1218 01:44:35.031000 4561 torch/distributed/run.py:982] *****************************************
+step 60/1000  loss 4.7559  104,529 tok/s  156.7 ms/step
+USDT:2026-12-18 01:44:51 4631:4631 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:44:51 4630:4630 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:44:52 4630:4630 SyncActivityProfilerHandler.cpp:48] profiler_stop
+USDT:2026-12-18 01:44:52 4631:4631 SyncActivityProfilerHandler.cpp:48] profiler_stop
+step 80/1000  loss 4.3455  58,644 tok/s  279.4 ms/step
+step 100/1000  loss 4.0326  102,856 tok/s  159.3 ms/step
+eval @ step 100: val loss 4.1023
+step 120/1000  loss 3.9568  104,388 tok/s  157.0 ms/step
+step 140/1000  loss 3.8726  102,762 tok/s  159.4 ms/step
+step 160/1000  loss 3.6425  102,694 tok/s  159.5 ms/step
+step 180/1000  loss 3.6927  104,306 tok/s  157.1 ms/step
+step 200/1000  loss 3.4929  103,426 tok/s  158.4 ms/step
+eval @ step 200: val loss 3.5455
+step 220/1000  loss 3.4640  102,985 tok/s  159.1 ms/step
+step 240/1000  loss 3.1959  103,582 tok/s  158.2 ms/step
+step 260/1000  loss 3.2871  105,211 tok/s  155.7 ms/step
+step 280/1000  loss 3.2549  102,750 tok/s  159.5 ms/step
+step 300/1000  loss 3.1335  102,706 tok/s  159.5 ms/step
+eval @ step 300: val loss 3.1712
+step 320/1000  loss 2.9991  103,042 tok/s  159.0 ms/step
+step 340/1000  loss 2.9643  102,518 tok/s  159.8 ms/step
+step 360/1000  loss 2.7760  103,824 tok/s  157.8 ms/step
+step 380/1000  loss 2.8952  103,087 tok/s  158.9 ms/step
+step 400/1000  loss 2.8502  102,621 tok/s  159.7 ms/step
+eval @ step 400: val loss 2.9065
+step 420/1000  loss 2.7937  103,142 tok/s  158.8 ms/step
+step 440/1000  loss 2.9087  102,553 tok/s  159.8 ms/step
+step 460/1000  loss 2.8045  102,537 tok/s  159.8 ms/step
+step 480/1000  loss 2.6629  102,626 tok/s  159.6 ms/step
+step 500/1000  loss 2.6970  102,934 tok/s  159.2 ms/step
+eval @ step 500: val loss 2.7294
+step 520/1000  loss 2.6549  103,263 tok/s  158.7 ms/step
+step 540/1000  loss 2.5972  104,026 tok/s  157.5 ms/step
+step 560/1000  loss 2.6325  105,522 tok/s  155.3 ms/step
+step 580/1000  loss 2.5157  102,550 tok/s  159.8 ms/step
+step 600/1000  loss 2.5680  102,550 tok/s  159.8 ms/step
+eval @ step 600: val loss 2.5980
+step 620/1000  loss 2.4513  104,622 tok/s  156.6 ms/step
+step 640/1000  loss 2.4967  102,983 tok/s  159.1 ms/step
+step 660/1000  loss 2.5491  102,586 tok/s  159.7 ms/step
+step 680/1000  loss 2.4983  103,161 tok/s  158.8 ms/step
+step 700/1000  loss 2.4705  105,608 tok/s  155.1 ms/step
+eval @ step 700: val loss 2.4955
+step 720/1000  loss 2.4604  103,482 tok/s  158.3 ms/step
+step 740/1000  loss 2.4650  103,220 tok/s  158.7 ms/step
+step 760/1000  loss 2.3171  106,057 tok/s  154.5 ms/step
+step 780/1000  loss 2.3853  104,177 tok/s  157.3 ms/step
+step 800/1000  loss 2.3319  102,489 tok/s  159.9 ms/step
+eval @ step 800: val loss 2.4200
+step 820/1000  loss 2.2588  103,395 tok/s  158.5 ms/step
+step 840/1000  loss 2.3204  103,542 tok/s  158.2 ms/step
+step 860/1000  loss 2.4103  104,500 tok/s  156.8 ms/step
+step 880/1000  loss 2.3097  103,147 tok/s  158.8 ms/step
+step 900/1000  loss 2.3340  105,548 tok/s  155.2 ms/step
+eval @ step 900: val loss 2.3704
+step 920/1000  loss 2.2353  105,193 tok/s  155.8 ms/step
+step 940/1000  loss 2.2233  103,837 tok/s  157.8 ms/step
+step 960/1000  loss 2.3446  104,710 tok/s  156.5 ms/step
+step 980/1000  loss 2.2500  102,366 tok/s  160.1 ms/step
+step 1000/1000  loss 2.3440  102,880 tok/s  159.3 ms/step
+eval @ step 1000: val loss 2.3394
+wrote results/train/w2-fsdp/summary.json
+=== torchrun x2 --set run_name=w2-actckpt --set group=w2 --set variant=act-ckpt --set act_ckpt=true
+W1218 01:47:40.052000 4809 torch/distributed/run.py:982] 
+W1218 01:47:40.052000 4809 torch/distributed/run.py:982] *****************************************
+W1218 01:47:40.052000 4809 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1218 01:47:40.052000 4809 torch/distributed/run.py:982] *****************************************
+step 60/1000  loss 4.7742  102,911 tok/s  159.2 ms/step
+USDT:2026-12-18 01:47:55 4878:4878 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:47:55 4879:4879 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:47:56 4878:4878 SyncActivityProfilerHandler.cpp:48] profiler_stop
+USDT:2026-12-18 01:47:56 4879:4879 SyncActivityProfilerHandler.cpp:48] profiler_stop
+step 80/1000  loss 4.3481  55,890 tok/s  293.1 ms/step
+step 100/1000  loss 4.0234  102,743 tok/s  159.5 ms/step
+eval @ step 100: val loss 4.1078
+step 120/1000  loss 3.9665  102,705 tok/s  159.5 ms/step
+step 140/1000  loss 3.8811  102,646 tok/s  159.6 ms/step
+step 160/1000  loss 3.6404  102,946 tok/s  159.2 ms/step
+step 180/1000  loss 3.6995  102,498 tok/s  159.8 ms/step
+step 200/1000  loss 3.4968  103,519 tok/s  158.3 ms/step
+eval @ step 200: val loss 3.5425
+step 220/1000  loss 3.4701  102,747 tok/s  159.5 ms/step
+step 240/1000  loss 3.1921  102,689 tok/s  159.5 ms/step
+step 260/1000  loss 3.2866  102,691 tok/s  159.5 ms/step
+step 280/1000  loss 3.2587  102,712 tok/s  159.5 ms/step
+step 300/1000  loss 3.1312  103,392 tok/s  158.5 ms/step
+eval @ step 300: val loss 3.1695
+step 320/1000  loss 3.0098  102,704 tok/s  159.5 ms/step
+step 340/1000  loss 2.9648  102,431 tok/s  160.0 ms/step
+step 360/1000  loss 2.7745  102,620 tok/s  159.7 ms/step
+step 380/1000  loss 2.8956  103,886 tok/s  157.7 ms/step
+step 400/1000  loss 2.8499  102,762 tok/s  159.4 ms/step
+eval @ step 400: val loss 2.9089
+step 420/1000  loss 2.7901  102,933 tok/s  159.2 ms/step
+step 440/1000  loss 2.9062  102,836 tok/s  159.3 ms/step
+step 460/1000  loss 2.8050  102,834 tok/s  159.3 ms/step
+step 480/1000  loss 2.6599  102,844 tok/s  159.3 ms/step
+step 500/1000  loss 2.6994  103,437 tok/s  158.4 ms/step
+eval @ step 500: val loss 2.7301
+step 520/1000  loss 2.6563  103,254 tok/s  158.7 ms/step
+step 540/1000  loss 2.6029  102,634 tok/s  159.6 ms/step
+step 560/1000  loss 2.6308  102,714 tok/s  159.5 ms/step
+step 580/1000  loss 2.5155  102,655 tok/s  159.6 ms/step
+step 600/1000  loss 2.5667  102,603 tok/s  159.7 ms/step
+eval @ step 600: val loss 2.5976
+step 620/1000  loss 2.4459  102,602 tok/s  159.7 ms/step
+step 640/1000  loss 2.4968  103,646 tok/s  158.1 ms/step
+step 660/1000  loss 2.5489  103,954 tok/s  157.6 ms/step
+step 680/1000  loss 2.5028  87,895 tok/s  186.4 ms/step
+step 700/1000  loss 2.4706  103,307 tok/s  158.6 ms/step
+eval @ step 700: val loss 2.4921
+step 720/1000  loss 2.4618  89,389 tok/s  183.3 ms/step
+step 740/1000  loss 2.4692  102,973 tok/s  159.1 ms/step
+step 760/1000  loss 2.3180  102,723 tok/s  159.5 ms/step
+step 780/1000  loss 2.3853  103,429 tok/s  158.4 ms/step
+step 800/1000  loss 2.3358  103,807 tok/s  157.8 ms/step
+eval @ step 800: val loss 2.4165
+step 820/1000  loss 2.2563  102,692 tok/s  159.5 ms/step
+step 840/1000  loss 2.3111  102,564 tok/s  159.7 ms/step
+step 860/1000  loss 2.4133  102,618 tok/s  159.7 ms/step
+step 880/1000  loss 2.3092  102,534 tok/s  159.8 ms/step
+step 900/1000  loss 2.3344  102,668 tok/s  159.6 ms/step
+eval @ step 900: val loss 2.3680
+step 920/1000  loss 2.2324  102,662 tok/s  159.6 ms/step
+step 940/1000  loss 2.2218  102,811 tok/s  159.4 ms/step
+step 960/1000  loss 2.3334  102,821 tok/s  159.3 ms/step
+step 980/1000  loss 2.2573  102,814 tok/s  159.4 ms/step
+step 1000/1000  loss 2.3420  103,814 tok/s  157.8 ms/step
+eval @ step 1000: val loss 2.3369
+wrote results/train/w2-actckpt/summary.json
+=== torchrun x2 --set run_name=fault-straggler --set group=faults --set variant=straggler --set fault.straggler_rank=1 --set fault.straggler_ms=50
+W1218 01:50:42.832000 5021 torch/distributed/run.py:982] 
+W1218 01:50:42.832000 5021 torch/distributed/run.py:982] *****************************************
+W1218 01:50:42.832000 5021 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1218 01:50:42.832000 5021 torch/distributed/run.py:982] *****************************************
+step 60/1000  loss 4.7543  106,654 tok/s  153.6 ms/step
+USDT:2026-12-18 01:50:58 5097:5097 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:50:58 5098:5098 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:50:59 5098:5098 SyncActivityProfilerHandler.cpp:48] profiler_stop
+USDT:2026-12-18 01:50:59 5097:5097 SyncActivityProfilerHandler.cpp:48] profiler_stop
+step 80/1000  loss 4.3422  64,340 tok/s  254.6 ms/step
+step 100/1000  loss 4.0307  106,585 tok/s  153.7 ms/step
+eval @ step 100: val loss 4.0980
+step 120/1000  loss 3.9597  107,350 tok/s  152.6 ms/step
+step 140/1000  loss 3.8743  107,150 tok/s  152.9 ms/step
+step 160/1000  loss 3.6284  106,599 tok/s  153.7 ms/step
+step 180/1000  loss 3.6779  106,862 tok/s  153.3 ms/step
+step 200/1000  loss 3.4889  106,581 tok/s  153.7 ms/step
+eval @ step 200: val loss 3.5300
+step 220/1000  loss 3.4541  108,043 tok/s  151.6 ms/step
+step 240/1000  loss 3.1910  106,856 tok/s  153.3 ms/step
+step 260/1000  loss 3.2770  106,575 tok/s  153.7 ms/step
+step 280/1000  loss 3.2560  106,691 tok/s  153.6 ms/step
+step 300/1000  loss 3.1272  106,582 tok/s  153.7 ms/step
+eval @ step 300: val loss 3.1533
+step 320/1000  loss 2.9947  106,591 tok/s  153.7 ms/step
+step 340/1000  loss 2.9557  106,701 tok/s  153.6 ms/step
+step 360/1000  loss 2.7735  106,537 tok/s  153.8 ms/step
+step 380/1000  loss 2.8887  106,809 tok/s  153.4 ms/step
+step 400/1000  loss 2.8430  106,611 tok/s  153.7 ms/step
+eval @ step 400: val loss 2.9019
+step 420/1000  loss 2.7867  106,627 tok/s  153.7 ms/step
+step 440/1000  loss 2.9047  107,446 tok/s  152.5 ms/step
+step 460/1000  loss 2.8040  107,531 tok/s  152.4 ms/step
+step 480/1000  loss 2.6601  107,607 tok/s  152.3 ms/step
+step 500/1000  loss 2.6907  106,488 tok/s  153.9 ms/step
+eval @ step 500: val loss 2.7243
+step 520/1000  loss 2.6514  106,381 tok/s  154.0 ms/step
+step 540/1000  loss 2.5885  106,847 tok/s  153.3 ms/step
+step 560/1000  loss 2.6241  106,594 tok/s  153.7 ms/step
+step 580/1000  loss 2.5108  106,665 tok/s  153.6 ms/step
+step 600/1000  loss 2.5663  106,532 tok/s  153.8 ms/step
+eval @ step 600: val loss 2.5915
+step 620/1000  loss 2.4466  106,497 tok/s  153.8 ms/step
+step 640/1000  loss 2.4954  106,842 tok/s  153.3 ms/step
+step 660/1000  loss 2.5491  106,625 tok/s  153.7 ms/step
+step 680/1000  loss 2.5002  108,873 tok/s  150.5 ms/step
+step 700/1000  loss 2.4679  106,644 tok/s  153.6 ms/step
+eval @ step 700: val loss 2.4906
+step 720/1000  loss 2.4648  107,309 tok/s  152.7 ms/step
+step 740/1000  loss 2.4669  106,461 tok/s  153.9 ms/step
+step 760/1000  loss 2.3195  106,606 tok/s  153.7 ms/step
+step 780/1000  loss 2.3859  106,717 tok/s  153.5 ms/step
+step 800/1000  loss 2.3319  106,537 tok/s  153.8 ms/step
+eval @ step 800: val loss 2.4163
+step 820/1000  loss 2.2560  106,485 tok/s  153.9 ms/step
+step 840/1000  loss 2.3148  106,796 tok/s  153.4 ms/step
+step 860/1000  loss 2.4103  106,618 tok/s  153.7 ms/step
+step 880/1000  loss 2.3106  106,725 tok/s  153.5 ms/step
+step 900/1000  loss 2.3294  106,449 tok/s  153.9 ms/step
+eval @ step 900: val loss 2.3669
+step 920/1000  loss 2.2313  107,169 tok/s  152.9 ms/step
+step 940/1000  loss 2.2201  107,040 tok/s  153.1 ms/step
+step 960/1000  loss 2.3353  106,638 tok/s  153.6 ms/step
+step 980/1000  loss 2.2510  106,738 tok/s  153.5 ms/step
+step 1000/1000  loss 2.3393  109,978 tok/s  149.0 ms/step
+eval @ step 1000: val loss 2.3369
+wrote results/train/fault-straggler/summary.json
+=== torchrun x2 --set run_name=fault-slow-loader --set group=faults --set variant=slow-loader --set fault.loader_delay_ms=30 --set num_workers=0
+W1218 01:53:38.667000 5243 torch/distributed/run.py:982] 
+W1218 01:53:38.667000 5243 torch/distributed/run.py:982] *****************************************
+W1218 01:53:38.667000 5243 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1218 01:53:38.667000 5243 torch/distributed/run.py:982] *****************************************
+step 60/1000  loss 4.7392  107,161 tok/s  152.9 ms/step
+USDT:2026-12-18 01:53:54 5317:5317 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:53:54 5316:5316 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-18 01:53:54 5317:5317 SyncActivityProfilerHandler.cpp:48] profiler_stop
+USDT:2026-12-18 01:53:54 5316:5316 SyncActivityProfilerHandler.cpp:48] profiler_stop
+step 80/1000  loss 4.3510  65,455 tok/s  250.3 ms/step
+step 100/1000  loss 4.0314  107,094 tok/s  153.0 ms/step
+eval @ step 100: val loss 4.1017
+step 120/1000  loss 3.9699  107,093 tok/s  153.0 ms/step
+step 140/1000  loss 3.8737  111,565 tok/s  146.9 ms/step
+step 160/1000  loss 3.6326  107,042 tok/s  153.1 ms/step
+step 180/1000  loss 3.6984  107,235 tok/s  152.8 ms/step
+step 200/1000  loss 3.4979  107,008 tok/s  153.1 ms/step
+eval @ step 200: val loss 3.5415
+step 220/1000  loss 3.4573  107,100 tok/s  153.0 ms/step
+step 240/1000  loss 3.1848  107,281 tok/s  152.7 ms/step
+step 260/1000  loss 3.2777  107,047 tok/s  153.1 ms/step
+step 280/1000  loss 3.2565  107,161 tok/s  152.9 ms/step
+step 300/1000  loss 3.1329  106,890 tok/s  153.3 ms/step
+eval @ step 300: val loss 3.1657
+step 320/1000  loss 3.0005  106,994 tok/s  153.1 ms/step
+step 340/1000  loss 2.9551  107,192 tok/s  152.8 ms/step
+step 360/1000  loss 2.7760  110,548 tok/s  148.2 ms/step
+step 380/1000  loss 2.8919  106,957 tok/s  153.2 ms/step
+step 400/1000  loss 2.8488  106,998 tok/s  153.1 ms/step
+eval @ step 400: val loss 2.9028
+step 420/1000  loss 2.7947  106,823 tok/s  153.4 ms/step
+step 440/1000  loss 2.9044  108,337 tok/s  151.2 ms/step
+step 460/1000  loss 2.8046  109,058 tok/s  150.2 ms/step
+step 480/1000  loss 2.6616  107,155 tok/s  152.9 ms/step
+step 500/1000  loss 2.7015  106,945 tok/s  153.2 ms/step
+eval @ step 500: val loss 2.7263
+step 520/1000  loss 2.6542  107,167 tok/s  152.9 ms/step
+step 540/1000  loss 2.5921  107,949 tok/s  151.8 ms/step
+step 560/1000  loss 2.6276  107,038 tok/s  153.1 ms/step
+step 580/1000  loss 2.5183  107,196 tok/s  152.8 ms/step
+step 600/1000  loss 2.5644  107,063 tok/s  153.0 ms/step
+eval @ step 600: val loss 2.5949
+step 620/1000  loss 2.4451  106,950 tok/s  153.2 ms/step
+step 640/1000  loss 2.4996  107,207 tok/s  152.8 ms/step
+step 660/1000  loss 2.5418  107,006 tok/s  153.1 ms/step
+step 680/1000  loss 2.4977  109,181 tok/s  150.1 ms/step
+step 700/1000  loss 2.4721  106,979 tok/s  153.2 ms/step
+eval @ step 700: val loss 2.4921
+step 720/1000  loss 2.4619  106,931 tok/s  153.2 ms/step
+step 740/1000  loss 2.4659  107,171 tok/s  152.9 ms/step
+step 760/1000  loss 2.3153  106,966 tok/s  153.2 ms/step
+step 780/1000  loss 2.3856  107,134 tok/s  152.9 ms/step
+step 800/1000  loss 2.3285  106,943 tok/s  153.2 ms/step
+eval @ step 800: val loss 2.4171
+step 820/1000  loss 2.2554  107,074 tok/s  153.0 ms/step
+step 840/1000  loss 2.3129  107,201 tok/s  152.8 ms/step
+step 860/1000  loss 2.4078  106,964 tok/s  153.2 ms/step
+step 880/1000  loss 2.3067  107,316 tok/s  152.7 ms/step
+step 900/1000  loss 2.3309  106,880 tok/s  153.3 ms/step
+eval @ step 900: val loss 2.3664
+step 920/1000  loss 2.2278  107,116 tok/s  153.0 ms/step
+step 940/1000  loss 2.2175  107,352 tok/s  152.6 ms/step
+step 960/1000  loss 2.3335  107,127 tok/s  152.9 ms/step
+step 980/1000  loss 2.2482  107,133 tok/s  152.9 ms/step
+step 1000/1000  loss 2.3370  108,395 tok/s  151.2 ms/step
+eval @ step 1000: val loss 2.3348
+wrote results/train/fault-slow-loader/summary.json
+wrote results/train/REPORT.md
