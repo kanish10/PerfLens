@@ -220,3 +220,5 @@ Target audience: ML infrastructure teams that scale training across many GPUs.
 | exposed communication = Z% of step | summary.json ranks[].window |
 | injected straggler / slow loader caught | REPORT.md "Diagnosis" |
 | no_sync halves all-reduces with identical weights (mechanism) | tests/test_train_dist.py |
+
+First GPU results (2x RTX 3090, PCIe): results/train/, commits 218eede and 3a6935f.

@@ -398,9 +398,43 @@ syncing every micro-step; FSDP trains; an injected straggler is named by
 rank; and a slow loader is flagged as a data stall. CPU timings say nothing
 about GPU performance and are never reported as results.
 
-**Results:** pending the first multi-GPU run. `results/train/` is committed
-once that run is done, with REPORT.md listing the `summary.json` behind
-every number.
+### Results: 2x RTX 3090 (PCIe, no NVLink)
+
+Full report: [`results/train/REPORT.md`](results/train/REPORT.md), with the
+`summary.json` behind every number. Setup: a 51.0M-parameter GPT,
+GPT-2-tokenized TinyStories, 1,000 steps of 16,384 tokens, DDP unless noted,
+three baseline seeds (val loss 2.3282–2.3346).
+
+| change (vs. bf16 DDP baseline, 108,420 tok/s) | throughput | val loss |
+|---|---|---|
+| fp32 instead of bf16 | -40.0% (bf16 is 1.67x faster) | within noise |
+| 4-step accumulation, `no_sync` | -10.9% (smaller micro-batches) | within noise |
+| 4-step accumulation, sync every micro-step | -60.6% (`no_sync` is 2.26x faster) | within noise |
+| 100 MB DDP buckets | -5.6% | within noise |
+| 5 MB DDP buckets | within noise | within noise |
+| FSDP2 | within noise (-4.9%) | within noise |
+| activation checkpointing | -5.2% (peak memory 7,572 -> 6,487 MiB) | within noise |
+
+What the attribution found:
+
+- **The interconnect is the bottleneck.** About 35% of every baseline step
+  (52 of 150 ms) is all-reduce time not overlapped with compute, so two GPUs
+  reach 56% scaling efficiency over one. 100 MB buckets make it worse
+  (78 ms exposed): fewer, later buckets leave less backward pass to hide
+  behind.
+- **Injected straggler, caught.** With rank 1 pausing 200 ms per step, rank
+  0 spent 279 ms/step waiting inside the all-reduce against rank 1's 75 ms;
+  the diagnosis named rank 1.
+- **Injected slow loader, caught.** 30 ms per batch with no workers: ranks
+  waited 20% of each step for data, flagged as an input stall.
+- **A pause the GPU absorbs is not a straggler.** The first attempt paused
+  rank 1 for 50 ms on the host without draining its GPU queue. Step time
+  moved only 150 -> 154 ms because queued GPU work covered the pause, and
+  the diagnosis correctly found no straggler. The fault now drains the queue
+  first, and the rerun above uses 200 ms.
+
+Not measured: MFU (no peak TFLOPS was passed), more than two GPUs, NVLink,
+or models larger than 51M parameters.
 
 ## Self-hosted runner setup
 
@@ -464,11 +498,12 @@ every number.
 - **The agent only picks configurations.** It can't edit kernel source;
   source-level variants (like the half2 path) have to exist as macros
   first.
-- **PerfLens Train has only run on CPU so far.** The CPU tests prove the
-  mechanisms (sync, accumulation, FSDP, fault diagnosis), not GPU behavior.
-  NCCL timing, MFU and the GPU-timeline phase split are exercised only by a
-  real multi-GPU run. The diagnosis thresholds (15%, 20%/35%, 25%) are
-  starting points, to be revisited against that run.
+- **PerfLens Train has run on one 2-GPU PCIe box.** Scaling beyond two
+  GPUs, NVLink, multi-node and larger models are untested, and MFU wasn't
+  measured. The diagnosis thresholds (15%, 20%/35%, 25%) are starting
+  points; on that box every run without faults was flagged for exposed
+  communication, which is accurate there but would need checking on faster
+  interconnects.
 - **Wall-clock ingestion isn't built.** `bench_decode`'s own CSV output
   (app-level throughput, distinct from `ncu`'s kernel-level durations) isn't
   ingested as a second PerfLens channel yet.
