@@ -314,6 +314,9 @@ def _train(cfg: TrainConfig, info: DistInfo) -> dict[str, Any] | None:
         for group in opt.param_groups:
             group["lr"] = lr_at(step, cfg)
         if info.rank == cfg.fault.straggler_rank and cfg.fault.straggler_ms > 0:
+            # Drain this rank's GPU queue first: a host pause shorter than the queued GPU
+            # work is otherwise absorbed and never makes the rank late (seen on 2x RTX 3090).
+            _sync(device)
             time.sleep(cfg.fault.straggler_ms / 1000.0)
 
         loss_sum = torch.zeros((), device=device)

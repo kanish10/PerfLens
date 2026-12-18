@@ -159,18 +159,41 @@ def encode_bytes(texts: Iterable[str], eot: int = 0) -> np.ndarray:
     return np.concatenate(parts) if parts else np.empty(0, dtype=TOKEN_DTYPE)
 
 
-def encode_gpt2(texts: Iterable[str]) -> np.ndarray:
-    """GPT-2 BPE tokens via tiktoken, documents separated by <|endoftext|>."""
-    try:
-        import tiktoken
-    except ImportError as exc:  # pragma: no cover - exercised only on data-prep hosts
-        raise RuntimeError("GPT-2 tokenization needs: pip install -e '.[train-data]'") from exc
-    enc = tiktoken.get_encoding("gpt2")
-    ids: list[int] = []
+def encode_gpt2(
+    texts: Iterable[str], chunk_docs: int = 20_000, num_threads: int = 8, enc: Any = None
+) -> np.ndarray:
+    """GPT-2 BPE tokens via tiktoken, documents separated by <|endoftext|>.
+
+    Encodes in chunks with tiktoken's thread pool and stores each chunk as one
+    uint16 array right away, so a corpus of a few hundred million tokens never
+    exists as a Python list of ints. `enc` is injectable for tests."""
+    if enc is None:
+        try:
+            import tiktoken
+        except ImportError as exc:  # pragma: no cover - exercised only on data-prep hosts
+            raise RuntimeError("GPT-2 tokenization needs: pip install -e '.[train-data]'") from exc
+        enc = tiktoken.get_encoding("gpt2")
+    parts: list[np.ndarray] = []
+    batch: list[str] = []
+
+    def flush() -> None:
+        encoded = enc.encode_ordinary_batch(batch, num_threads=num_threads)
+        arr = np.empty(sum(len(ids) + 1 for ids in encoded), dtype=TOKEN_DTYPE)
+        pos = 0
+        for ids in encoded:
+            arr[pos : pos + len(ids)] = ids
+            arr[pos + len(ids)] = enc.eot_token
+            pos += len(ids) + 1
+        parts.append(arr)
+        batch.clear()
+
     for t in texts:
-        ids.extend(enc.encode_ordinary(t))
-        ids.append(enc.eot_token)
-    return np.asarray(ids, dtype=TOKEN_DTYPE)
+        batch.append(t)
+        if len(batch) >= chunk_docs:
+            flush()
+    if batch:
+        flush()
+    return np.concatenate(parts) if parts else np.empty(0, dtype=TOKEN_DTYPE)
 
 
 def prepare_dataset(

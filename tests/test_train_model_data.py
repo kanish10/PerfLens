@@ -15,6 +15,7 @@ from perflens.train.data import (  # noqa: E402
     RankStridedSampler,
     TokenWindows,
     encode_bytes,
+    encode_gpt2,
     prepare_dataset,
     read_bin,
     synthetic_tokens,
@@ -117,3 +118,18 @@ def test_prepare_dataset_with_byte_tokenizer(tmp_path: Path):
     assert list(encode_bytes(["é"])) == [0xC3, 0xA9, 0]
     with pytest.raises(ValueError):
         write_bin(tmp_path / "x.bin", np.array([70_000]))
+
+
+class _FakeBPE:
+    eot_token = 50256
+
+    def encode_ordinary_batch(self, texts, num_threads=1):
+        return [[len(w) for w in t.split()] for t in texts]
+
+
+def test_gpt2_encoding_chunks_and_separates_documents():
+    docs = ["a bb ccc", "dddd", "", "ee f"]
+    out = encode_gpt2(docs, chunk_docs=3, enc=_FakeBPE())
+    assert out.dtype == np.uint16
+    assert list(out) == [1, 2, 3, 50256, 4, 50256, 50256, 2, 1, 50256]
+    assert encode_gpt2([], enc=_FakeBPE()).size == 0
